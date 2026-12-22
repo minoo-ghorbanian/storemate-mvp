@@ -259,6 +259,11 @@ table.tbl,table.cmp{width:100%;border-collapse:collapse}
 .rbar .pbar{grid-column:1/-1}
 .rbar b{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bnav a{min-width:0;white-space:nowrap}
+.sbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.sbgrid .card{display:flex;flex-direction:column;gap:6px}.sbgrid h3{font-size:15.5px}
+.kv{display:flex;justify-content:space-between;gap:8px}
+.err{color:var(--bad-ink);font-weight:600;overflow-wrap:anywhere}
 </style>
 <div class="shell" id="shell">
   <aside class="side" id="side">
@@ -269,7 +274,7 @@ table.tbl,table.cmp{width:100%;border-collapse:collapse}
   <div class="content">
     <header class="top" id="top"></header>
     <main class="main" id="screen" tabindex="-1"></main>
-    <footer class="foot">StoreMate · استورمیت — نسخهٔ نمایشی. هیچ‌کدام از داده‌ها واقعی نیست و به سرور یا هوش مصنوعی واقعی متصل نیست.</footer>
+    <footer class="foot">StoreMate · استورمیت — نسخهٔ نمایشی. داده‌ها آزمایشی هستند. فقط ورود و کاتالوگ عمده‌فروشی به سرور وصل است و دستیار، هوش مصنوعی واقعی نیست.</footer>
   </div>
 </div>
 <nav class="bnav" id="bnav" aria-label="ناوبری"></nav>
@@ -305,6 +310,7 @@ const persianParts=()=>{try{const f=new Intl.DateTimeFormat('en-US-u-nu-latn-ca-
 
 /* ---------- icons ---------- */
 const I={
+ store:'<path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/>',
 home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
 scale:'<path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0Z"/><path d="m19 7-3 7a3 3 0 0 0 6 0Z"/>',
 undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
@@ -423,7 +429,7 @@ function areaChart(vals,labels,tips){
  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="نمودار فروش هفت روز گذشته (نمونه)">${o}</svg>`;
 }
 /* ---------- shell ---------- */
-const NAV=[{r:'home',f:'داشبورد',s:'خانه',i:'home'},{r:'brands',f:'مشاور هوشمند برند',s:'برندها',i:'scale'},{r:'returns',f:'یادآور مرجوعی',s:'مرجوعی',i:'undo'},{r:'inventory',f:'مدیریت محصولات',s:'محصولات',i:'box'},{r:'reports',f:'گزارش‌ها',s:'گزارش',i:'chart'},{r:'prefs',f:'تنظیمات',s:'تنظیمات',i:'sliders'}];
+const NAV=[{r:'home',f:'داشبورد',s:'خانه',i:'home'},{r:'brands',f:'مشاور هوشمند برند',s:'برندها',i:'scale'},{r:'returns',f:'یادآور مرجوعی',s:'مرجوعی',i:'undo'},{r:'inventory',f:'مدیریت محصولات',s:'محصولات',i:'box'},{r:'catalog',f:'کاتالوگ عمده‌فروشی',s:'کاتالوگ',i:'store'},{r:'reports',f:'گزارش‌ها',s:'گزارش',i:'chart'},{r:'prefs',f:'تنظیمات',s:'تنظیمات',i:'sliders'}];
 const ROUTES={};
 const curRoute=()=>{const h=location.hash.replace('#','');return ROUTES[h]?h:'home';};
 function nav(r){if(location.hash==='#'+r)renderScreen();else location.hash=r;}
@@ -442,7 +448,7 @@ function renderTop(){
  <div id="bellwrap"><button class="ib bell" data-act="bell" aria-label="اعلان‌ها" aria-expanded="false">${ic('bell',22)}${cnt?`<span class="dot">${fa(cnt)}</span>`:''}</button></div>
  <button class="avatar" data-act="goPrefs" aria-label="پروفایل کاربر">${esc(S.set.owner.trim().charAt(0)||'ک')}</button>`;
 }
-function renderScreen(){const r=curRoute();$('#screen').innerHTML=ROUTES[r]();if(r==='brands')refreshAdvisor();window.scrollTo(0,0);}
+function renderScreen(){const r=curRoute();$('#screen').innerHTML=ROUTES[r]();if(r==='brands')refreshAdvisor();if(r==='catalog')sbOpenCatalog();window.scrollTo(0,0);}
 function renderAll(){renderTop();renderNav();renderScreen();}
 
 /* ---------- home ---------- */
@@ -706,6 +712,103 @@ function asstOpen(){
 }
 function ask(q){q=q.trim();if(!q)return;addMsg(q,'u');setTimeout(()=>addMsg(reply(q),'a'),350);}
 
+/* ---------- Supabase: login + wholesale catalogue (read only) ---------- */
+// The publishable key is safe in the browser: access is enforced by Row Level Security.
+const SB_URL='https://qgowfedfokiquntmqrdh.supabase.co';
+const SB_KEY='sb_publishable_ADZlxvHSOslCrZr2EH6-QQ_Va4tatU2';
+const SB_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js';
+// Kept in memory only, never merged into S (the store's own inventory).
+const SB={client:null,boot:null,ready:false,authErr:false,user:null,role:null,busy:false,msg:'',cat:'idle',rows:[],catErr:'',seq:0,roleSeq:0};
+
+function sbFetch(url,opt={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+ if(opt.signal)opt.signal.addEventListener('abort',()=>c.abort());
+ return fetch(url,Object.assign({},opt,{signal:c.signal})).finally(()=>clearTimeout(t));}
+function sbLoadLib(){return new Promise((ok,no)=>{if(window.supabase)return ok();
+ const s=document.createElement('script');const fail=()=>{clearTimeout(t);s.remove();no(new Error('LIB'));};
+ const t=setTimeout(fail,12000);s.src=SB_LIB;s.onload=()=>{clearTimeout(t);window.supabase?ok():fail();};s.onerror=fail;document.head.appendChild(s);});}
+// Creates the client once. A failed load can be retried.
+function sbInit(){
+ if(!SB.boot)SB.boot=(async()=>{
+  await sbLoadLib();
+  SB.client=window.supabase.createClient(SB_URL,SB_KEY,{global:{fetch:sbFetch}});
+  SB.client.auth.onAuthStateChange((ev,session)=>setTimeout(()=>sbSession(session),0));
+  const {data,error}=await SB.client.auth.getSession();
+  SB.authErr=!!error;SB.ready=true;sbSession(data&&data.session);
+  return SB.client;
+ })().catch(e=>{SB.boot=null;SB.client=null;throw e;});
+ return SB.boot;
+}
+function sbSession(session){
+ const u=session&&session.user||null,same=(u&&u.id)===(SB.user&&SB.user.id);
+ if(same){sbRenderAuth();return;}
+ SB.user=u;SB.role=null;SB.roleSeq++;sbRenderAuth();
+ if(u)sbRole();
+}
+// The role comes from the database, never from the email address.
+async function sbRole(){
+ const n=++SB.roleSeq;SB.role='loading';sbRenderAuth();
+ let role='unknown';
+ try{const {data,error}=await SB.client.rpc('is_admin');if(!error)role=data===true?'admin':'buyer';}catch(e){}
+ if(n!==SB.roleSeq)return;
+ SB.role=role;sbRenderAuth();
+}
+async function sbLoad(){
+ const n=++SB.seq;SB.cat='loading';SB.rows=[];SB.catErr='';sbRenderCat();
+ let rows=[],err='';
+ try{
+  const c=await sbInit();
+  const {data,error}=await c.from('products').select('id,name,brand,category,wholesale_price,retail_price,available_stock,return_policy').order('id');
+  if(error)err=/fetch|abort|network/i.test(error.message)?'ارتباط با سرور برقرار نشد. اینترنت را بررسی کنید و دوباره تلاش کنید.':'خواندن کالاها ناموفق بود: '+(error.code||'')+' '+error.message;
+  else rows=data;
+ }catch(e){err=e.message==='LIB'?'کتابخانهٔ Supabase بارگذاری نشد. اینترنت یا مسدودکننده را بررسی کنید.':'اتصال به سرور راه‌اندازی نشد.';}
+ if(n!==SB.seq)return;
+ SB.rows=rows;SB.catErr=err;SB.cat=err?'error':'ok';sbRenderCat();sbRenderAuth();
+}
+function sbOpenCatalog(){sbRenderAuth();sbLoad();}
+function sbRenderAuth(){
+ const el=$('#sb-auth');if(!el)return;
+ let state,html;
+ if(SB.user){
+  state='in:'+SB.user.id+SB.role;
+  const pill_={admin:'<span class="pill gold">مدیر سامانه</span>',buyer:'<span class="pill green">خریدار</span>',loading:'<span class="pill gray">در حال بررسی نقش…</span>',unknown:'<span class="pill orange">نقش مشخص نشد</span>'}[SB.role]||'';
+  html=`<div class="ch"><h2>حساب کاربری</h2>${pill_}</div><p class="ltr">${esc(SB.user.email||'')}</p><div class="row" style="margin-top:10px">${SB.role==='unknown'?'<button class="btn sm" data-act="sbRole">بررسی دوبارهٔ نقش</button>':''}<button class="btn sm ghost" data-act="sbOut">خروج</button></div><p class="err" role="alert">${esc(SB.msg)}</p>`;
+ }else if(SB.ready){
+  state='form';
+  html=`<div class="ch"><h2>ورود خریدار یا مدیر</h2></div><form id="login-form" class="fgrid"><label class="fld"><span>ایمیل</span><input class="inp" name="email" type="email" dir="ltr" autocomplete="username" required></label><label class="fld"><span>رمز عبور</span><input class="inp" name="password" type="password" dir="ltr" autocomplete="current-password" required></label><div class="span2"><button class="btn primary" type="submit">ورود</button></div></form><p class="err" role="alert">${esc(SB.authErr?'بازیابی نشست قبلی ناموفق بود. دوباره وارد شوید.':SB.msg)}</p>`;
+ }else{
+  state='wait'+SB.cat;
+  html=`<p class="hint">${SB.cat==='error'?'ورود تا برقراری اتصال در دسترس نیست.':'در حال آماده‌سازی ورود…'}</p>`;
+ }
+ // Do not rebuild an unchanged form: that would erase what the user is typing.
+ if(el.dataset.state===state&&state==='form')return;
+ el.dataset.state=state;el.innerHTML=html;
+}
+function sbRenderCat(){
+ const el=$('#sb-cat');if(!el)return;
+ el.setAttribute('aria-busy',SB.cat==='loading');
+ if(SB.cat==='loading')el.innerHTML='<section class="card" role="status">در حال دریافت کالاها از پایگاه داده…</section>';
+ else if(SB.cat==='error')el.innerHTML=`<section class="card" role="alert"><p class="err">${esc(SB.catErr)}</p><p class="hint">هیچ کالای جایگزینی نمایش داده نمی‌شود.</p><button class="btn primary" data-act="sbReload">تلاش دوباره</button></section>`;
+ else if(!SB.rows.length)el.innerHTML='<section class="card" role="status">اتصال برقرار است، اما هیچ کالایی در کاتالوگ ثبت نشده است. <button class="btn sm" data-act="sbReload">تازه‌سازی</button></section>';
+ else el.innerHTML=`<div class="row" style="margin-bottom:10px"><span class="pill green" role="status">متصل: ${fa(SB.rows.length)} کالا از پایگاه داده</span><button class="btn sm ghost" data-act="sbReload">تازه‌سازی</button></div><div class="sbgrid">${SB.rows.map(p=>`<article class="card"><h3>${esc(p.name)}</h3><p class="hint">${esc(p.brand)}، ${esc(p.category)}</p><div class="kv"><span>قیمت عمده</span><b>${money(Number(p.wholesale_price))}</b></div><div class="kv"><span>قیمت مصرف‌کننده</span><span>${money(Number(p.retail_price))}</span></div><div class="kv"><span>موجودی تأمین‌کننده</span><span>${fa(Number(p.available_stock))}</span></div><p class="hint">${esc(p.return_policy)}</p></article>`).join('')}</div>`;
+}
+ROUTES.catalog=()=>`<div class="stack"><div class="ph"><div><h1>کاتالوگ عمده‌فروشی</h1><p>کالاهای تأمین‌کننده، جدا از موجودی فروشگاه شما. ثبت سفارش هنوز فعال نیست.</p></div></div><section class="card" id="sb-auth"></section><div id="sb-cat"></div></div>`;
+async function sbSignIn(form){
+ if(SB.busy)return;
+ const email=form.elements.email.value.trim(),password=form.elements.password.value,btn=form.querySelector('button'),out=form.parentElement.querySelector('.err');
+ SB.busy=true;btn.disabled=true;btn.textContent='در حال ورود…';out.textContent='';SB.msg='';SB.authErr=false;
+ let msg='';
+ try{const c=await sbInit();const {error}=await c.auth.signInWithPassword({email,password});
+  if(error)msg=error.code==='invalid_credentials'?'ایمیل یا رمز عبور نادرست است.':error.code==='email_not_confirmed'?'ایمیل این حساب هنوز تأیید نشده است.':error.status===429?'تلاش‌ها زیاد بود. کمی بعد دوباره امتحان کنید.':'ورود ناموفق بود. اتصال را بررسی کنید.';
+ }catch(e){msg='اتصال به سرور برقرار نشد.';}
+ SB.busy=false;
+ if(msg){out.textContent=msg;btn.disabled=false;btn.textContent='ورود';form.elements.password.value='';}
+}
+async function sbSignOut(){
+ SB.msg='';
+ try{const {error}=await SB.client.auth.signOut({scope:'local'});if(error)throw error;sbSession(null);}
+ catch(e){SB.msg='خروج انجام نشد. دوباره تلاش کنید.';$('#sb-auth').dataset.state='';sbRenderAuth();}
+}
+
 /* ---------- theme ---------- */
 function applyTheme(){const r=document.documentElement;if(S.set.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.set.theme);}
 
@@ -747,6 +850,9 @@ document.addEventListener('click',e=>{
   case 'cur':S.set.cur=d.v;save();renderAll();break;
   case 'theme':S.set.theme=d.v;save();applyTheme();renderScreen();break;
   case 'reset':confirmDlg({title:'بازنشانی داده‌ها',text:'همهٔ تغییرات شما پاک و داده‌های نمونهٔ اولیه برگردانده می‌شود.',ok:'بازنشانی',danger:true,run:()=>{try{localStorage.removeItem(KEY);}catch(e){}S=makeState();applyTheme();renderAll();toast('داده‌های نمایشی بازنشانی شد.');}});break;
+  case 'sbReload':sbLoad();break;
+  case 'sbRole':sbRole();break;
+  case 'sbOut':sbSignOut();break;
   case 'asstOpen':asstOpen();break;
   case 'asstClose':$('#asst').hidden=true;break;
   case 'asstChip':ask(d.q);break;
@@ -765,7 +871,7 @@ document.addEventListener('input',e=>{
   setPath(p,el.value);save();if(p==='set.store'||p==='set.owner')renderTop();}
 });
 document.addEventListener('focusout',e=>{const el=e.target;if(el.classList&&el.classList.contains('numf')){const n=parseN(el.value);if(!isNaN(n)){const adv=el.dataset.adv,rd=adv==='rd'||el.dataset.bind==='set.low'||el.id==='f-qty'||el.id==='f-exp'||el.id==='f-ret';el.value=rd?fa(n):num(n);}}});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='pform')saveForm();else if(e.target.id==='asst-form'){const i=$('#asst-in');ask(i.value);i.value='';}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='login-form')sbSignIn(e.target);else if(e.target.id==='pform')saveForm();else if(e.target.id==='asst-form'){const i=$('#asst-in');ask(i.value);i.value='';}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#modal-root').innerHTML){if(scanCtx&&scanCtx.from==='form'){const c=scanCtx;scanCtx=null;openForm(c.draft,c.mode);}else closeModal();}else if(!$('#asst').hidden)$('#asst').hidden=true;else closeBell();}});
 /* tooltip */
 const tip=$('#tip');
@@ -775,6 +881,7 @@ window.addEventListener('hashchange',()=>{closeBell();renderNav();renderScreen()
 
 /* ---------- init ---------- */
 applyTheme();renderTop();renderNav();renderScreen();
+sbInit().then(sbRenderAuth,()=>{});
 </script>
 
 </body></html>
