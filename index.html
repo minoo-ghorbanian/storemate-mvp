@@ -7,14 +7,14 @@
 <style>
 /* Layout concept: navy rail on the right (RTL) + calm column of white cards; phones get a bottom tab bar. */
 :root{
-  --bg:#F7F9F7;--card:#FFFFFF;--soft:#EEF3F0;--ink:#253238;--muted:#5C6D74;--line:#E0E8E3;
-  --brand:#087F5B;--brand-hover:#066B4C;--brand-text:#087F5B;--brand-soft:#E2F2EB;
-  --side:#142B3B;--gold:#E6B566;--gold-soft:#FBF1DE;--gold-ink:#7A5410;
-  --ok:#2E9D67;--ok-soft:#E3F4EA;--ok-ink:#1D744A;
+  --bg:#F8FAFC;--card:#FFFFFF;--soft:#F1F5F9;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;
+  --brand:#047857;--brand-hover:#065F46;--brand-text:#047857;--brand-soft:#ECFDF5;
+  --side:#0F172A;--gold:#E6B566;--gold-soft:#FBF1DE;--gold-ink:#7A5410;
+  --ok:#10B981;--ok-soft:#E3F4EA;--ok-ink:#1D744A;
   --warn:#E9A23B;--warn-soft:#FCEFD9;--warn-ink:#865608;
   --bad:#D9534F;--bad-soft:#FBE8E7;--bad-ink:#A33834;--bad-btn:#C4433F;
-  --toggle-off:#B7C4C8;--mate:#087F5B;
-  --shadow:0 1px 2px rgba(20,43,59,.05),0 6px 20px rgba(20,43,59,.06);
+  --toggle-off:#B7C4C8;--mate:#10B981;
+  --shadow:0 1px 2px rgba(15,23,42,.06);
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -262,8 +262,27 @@ table.tbl,table.cmp{width:100%;border-collapse:collapse}
 .bnav a{min-width:0;white-space:nowrap}
 .sbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .sbgrid .card{display:flex;flex-direction:column;gap:6px}.sbgrid h3{font-size:15.5px}
-.kv{display:flex;justify-content:space-between;gap:8px}
+.sbkv{display:flex;justify-content:space-between;gap:8px}
 .err{color:var(--bad-ink);font-weight:600;overflow-wrap:anywhere}
+.card{border:1px solid var(--line);border-radius:12px}
+.btn,.inp{border-radius:8px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.bnav{box-sizing:border-box;max-width:100%;padding-inline:4px}
+.bnav a,.bnav button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border:0;background:none;color:var(--muted);font-size:11px;font-weight:600;border-radius:8px}
+.bnav a{position:relative}
+.cnt{background:var(--brand);color:#fff;border-radius:99px;font-size:11px;min-width:18px;padding:0 5px;text-align:center}
+.bnav .cnt{position:absolute;top:0;inset-inline-start:52%}.nav .cnt{margin-inline-start:auto}
+.sbgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.pimg{position:relative;height:112px;border-radius:8px;background:var(--soft);color:var(--brand-text);display:grid;place-items:center;overflow:hidden}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--card)}
+.price{font-size:18px;font-weight:800}
+.qty{display:inline-flex;align-items:center;gap:4px}.qty .inp{width:60px;text-align:center}.qty .btn{width:40px;padding:0}
+.line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.line>div:first-child{flex:1 1 200px}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+summary{cursor:pointer;font-weight:700}
+@media(max-width:600px){.fab span{display:none}}
+@media(max-width:420px){.top{gap:6px}.top .demo{display:none}}
+@media(max-width:350px){.top .wm small{display:none}}
 </style>
 <div class="shell" id="shell">
   <aside class="side" id="side">
@@ -310,6 +329,7 @@ const persianParts=()=>{try{const f=new Intl.DateTimeFormat('en-US-u-nu-latn-ca-
 
 /* ---------- icons ---------- */
 const I={
+ cart:'<path d="M3 4h2l2.5 11h10L20 7H6M9 20h.01M17 20h.01"/>',
  store:'<path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/>',
 home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
 scale:'<path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0Z"/><path d="m19 7-3 7a3 3 0 0 0 6 0Z"/>',
@@ -376,11 +396,11 @@ function defAdv(){const offers={},sel={};LINES.forEach(l=>{sel[l.id]=Object.keys
 function makeState(){return {
  products:SEED.map((r,i)=>({id:'p'+(i+1),name:r[0],brand:r[1],cat:r[2],barcode:seedBar(i),buy:r[3],sell:r[4],qty:r[5]<=10?r[5]:Math.round(r[5]*1.29),exp:isoIn(r[6]),ret:r[7]==null?null:isoIn(r[7]),rs:'pending'})),
  adv:defAdv(),tasks:{},
- set:{store:'سوپرمارکت نمونه',city:'تهران، خیابان نمونه',phone:'۰۲۱-۰۰۰۰۰۰۰۰',owner:'کاربر نمونه',role:'مدیر فروشگاه',low:10,cur:'toman',theme:'auto',n:{ret:true,low:true,exp:true,daily:false}}};}
+ set:{store:'سوپرمارکت نمونه',city:'تهران، خیابان نمونه',phone:'۰۲۱-۰۰۰۰۰۰۰۰',owner:'کاربر نمونه',role:'مدیر فروشگاه',low:10,cur:'toman',theme:'light',v3:true,n:{ret:true,low:true,exp:true,daily:false}}};}
 let S;
 function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.products&&o.adv&&o.set)return o;}}catch(e){}return makeState();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-S=load();
+S=load();if(!S.set.v3){if(S.set.theme==='auto')S.set.theme='light';S.set.v3=true;save();}
 const ui={retTab:'pending',retSort:'date',retPrio:'all',invQ:'',invCat:'all',invLimit:12,scanIdx:0,alerts:[]};
 
 /* ---------- derived ---------- */
@@ -429,15 +449,16 @@ function areaChart(vals,labels,tips){
  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="نمودار فروش هفت روز گذشته (نمونه)">${o}</svg>`;
 }
 /* ---------- shell ---------- */
-const NAV=[{r:'home',f:'داشبورد',s:'خانه',i:'home'},{r:'brands',f:'مشاور هوشمند برند',s:'برندها',i:'scale'},{r:'returns',f:'یادآور مرجوعی',s:'مرجوعی',i:'undo'},{r:'inventory',f:'مدیریت محصولات',s:'محصولات',i:'box'},{r:'catalog',f:'کاتالوگ عمده‌فروشی',s:'کاتالوگ',i:'store'},{r:'reports',f:'گزارش‌ها',s:'گزارش',i:'chart'},{r:'prefs',f:'تنظیمات',s:'تنظیمات',i:'sliders'}];
+const NAV=[{r:'home',f:'داشبورد',s:'خانه',i:'home'},{r:'brands',f:'مشاور هوشمند برند',s:'برندها',i:'scale'},{r:'returns',f:'یادآور مرجوعی',s:'مرجوعی',i:'undo'},{r:'inventory',f:'مدیریت محصولات',s:'محصولات',i:'box'},{r:'catalog',f:'کاتالوگ عمده‌فروشی',s:'کاتالوگ',i:'store'},{r:'cart',f:'سبد خرید',s:'سبد',i:'cart'},{r:'reports',f:'گزارش‌ها',s:'گزارش',i:'chart'},{r:'prefs',f:'تنظیمات',s:'تنظیمات',i:'sliders'}];
 const ROUTES={};
 const curRoute=()=>{const h=location.hash.replace('#','');return ROUTES[h]?h:'home';};
 function nav(r){if(location.hash==='#'+r)renderScreen();else location.hash=r;}
 function renderNav(){
  const r=curRoute();
  $('#side-logo').innerHTML=logoH(44);
- $('#nav').innerHTML=NAV.map(n=>`<a href="#${n.r}" ${n.r===r?'aria-current="page"':''}>${ic(n.i,20)}<span>${n.f}</span></a>`).join('');
- $('#bnav').innerHTML=NAV.map(n=>`<a href="#${n.r}" ${n.r===r?'aria-current="page"':''}>${ic(n.i,22)}<span>${n.s}</span></a>`).join('');
+ const cn=cartCount(),link=(n,sz,l)=>`<a href="#${n.r}" ${n.r===r?'aria-current="page"':''}>${ic(n.i,sz)}<span>${l}</span>${n.r==='cart'&&cn?`<span class="cnt" aria-label="${fa(cn)} عدد در سبد">${cn>99?'۹۹+':fa(cn)}</span>`:''}</a>`;
+ $('#nav').innerHTML=NAV.map(n=>link(n,20,n.f)).join('');
+ $('#bnav').innerHTML=MAIN.map(k=>NAV.find(n=>n.r===k)).map(n=>link(n,22,n.s)).join('')+`<button data-act="more">${ic('sliders',22)}<span>بیشتر</span></button>`;
  $('#fab').innerHTML=ic('spark',22)+'<span>دستیار استورمیت</span>';
 }
 function renderTop(){
@@ -448,7 +469,7 @@ function renderTop(){
  <div id="bellwrap"><button class="ib bell" data-act="bell" aria-label="اعلان‌ها" aria-expanded="false">${ic('bell',22)}${cnt?`<span class="dot">${fa(cnt)}</span>`:''}</button></div>
  <button class="avatar" data-act="goPrefs" aria-label="پروفایل کاربر">${esc(S.set.owner.trim().charAt(0)||'ک')}</button>`;
 }
-function renderScreen(){const r=curRoute();$('#screen').innerHTML=ROUTES[r]();if(r==='brands')refreshAdvisor();if(r==='catalog')sbOpenCatalog();window.scrollTo(0,0);}
+function renderScreen(){const r=curRoute();$('#screen').innerHTML=ROUTES[r]();if(r==='brands')refreshAdvisor();if(r==='catalog')sbOpenCatalog();if(r==='cart')sbLoad();window.scrollTo(0,0);}
 function renderAll(){renderTop();renderNav();renderScreen();}
 
 /* ---------- home ---------- */
@@ -757,12 +778,12 @@ async function sbLoad(){
  let rows=[],err='';
  try{
   const c=await sbInit();
-  const {data,error}=await c.from('products').select('id,name,brand,category,wholesale_price,retail_price,available_stock,return_policy').order('id');
+  const {data,error}=await c.from('products').select('id,name,brand,category,image_url,wholesale_price,retail_price,available_stock,return_policy').order('id');
   if(error)err=/fetch|abort|network/i.test(error.message)?'ارتباط با سرور برقرار نشد. اینترنت را بررسی کنید و دوباره تلاش کنید.':'خواندن کالاها ناموفق بود: '+(error.code||'')+' '+error.message;
   else rows=data;
  }catch(e){err=e.message==='LIB'?'کتابخانهٔ Supabase بارگذاری نشد. اینترنت یا مسدودکننده را بررسی کنید.':'اتصال به سرور راه‌اندازی نشد.';}
  if(n!==SB.seq)return;
- SB.rows=rows;SB.catErr=err;SB.cat=err?'error':'ok';sbRenderCat();sbRenderAuth();
+ SB.rows=rows;SB.catErr=err;SB.cat=err?'error':'ok';if(!err)cartSync();sbRenderCat();sbRenderAuth();
 }
 function sbOpenCatalog(){sbRenderAuth();sbLoad();}
 function sbRenderAuth(){
@@ -783,15 +804,70 @@ function sbRenderAuth(){
  if(el.dataset.state===state&&state==='form')return;
  el.dataset.state=state;el.innerHTML=html;
 }
+const MAIN=['home','catalog','cart','inventory'],CKEY='storemate.cart.v1';
+// Cart lives only in this browser. It never changes database stock or S.products.
+function cartRead(){try{const a=JSON.parse(localStorage.getItem(CKEY));return Array.isArray(a)?a.filter(i=>i&&Number.isInteger(i.id)&&Number.isInteger(i.qty)&&i.qty>0):[];}catch(e){return [];}}
+let CART=cartRead();
+const cartCount=()=>CART.reduce((n,i)=>n+i.qty,0);
+const live=id=>SB.rows.find(p=>Number(p.id)===id);
+const maxQty=p=>Math.min(Number(p.available_stock),9999);
+function cartSave(){try{localStorage.setItem(CKEY,JSON.stringify(CART));}catch(e){}renderNav();}
+// Runs after every successful load: clamp quantities and refresh names. Price changes stay flagged until accepted.
+function cartSync(){CART.forEach(i=>{const p=live(i.id);if(!p)return;i.name=p.name;i.brand=p.brand;const m=maxQty(p);if(m>0&&i.qty>m){i.was=i.was||i.qty;i.qty=m;}});cartSave();}
+function cartAdd(id,n){
+ const p=live(id);if(!p||SB.cat!=='ok')return;
+ let i=CART.find(x=>x.id===id);const have=i?i.qty:0,add=Math.min(n,maxQty(p)-have);
+ if(!(add>0)){toast(n>0?'به سقف موجودی تأمین‌کننده رسیده‌اید.':'تعداد را درست وارد کنید.');return;}
+ if(!i){if(CART.length>=50){toast('سبد حداکثر ۵۰ قلم دارد.');return;}CART.push(i={id,qty:0,price:Number(p.wholesale_price),name:p.name,brand:p.brand});}
+ i.qty+=add;cartSave();sbRenderCat();toast(fa(add)+' عدد به سبد اضافه شد.');
+}
+function cartSet(id,n){const i=CART.find(x=>x.id===id),p=live(id);if(!i||!p||!(maxQty(p)>0))return;
+ if(n>maxQty(p))toast('بیش از موجودی تأمین‌کننده ممکن نیست.');
+ i.qty=Math.max(1,Math.min(n||1,maxQty(p)));delete i.was;cartSave();sbRenderCat();}
+const stepper=(id,val,max,act,label)=>`<span class="qty"><button class="btn sm" data-act="${act}" data-id="${id}" data-d="-1" aria-label="کم کردن">−</button><input class="inp sm" inputmode="numeric" data-qty="${act}" data-id="${id}" value="${fa(val)}" aria-label="تعداد ${esc(label)}" ${max?'':'disabled'}><button class="btn sm" data-act="${act}" data-id="${id}" data-d="1" aria-label="زیاد کردن" ${val>=max?'disabled':''}>+</button></span>`;
+const norm=s=>toLatin(s).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\s]+/g,'').toLowerCase();
+ui.cq='';ui.ccat='all';
+function card(p){
+ const id=Number(p.id),w=Number(p.wholesale_price),r=Number(p.retail_price),m=maxQty(p),inCart=(CART.find(i=>i.id===id)||{}).qty||0,left=Math.max(0,m-inCart);
+ return `<article class="card"><div class="pimg">${ic('box',36)}${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:''}</div><h3>${esc(p.name)}</h3><p class="hint">${esc(p.brand)}، ${esc(p.category)}</p><div class="sbkv"><span>قیمت عمده</span><span class="price">${money(w)}</span></div><div class="sbkv"><span>مصرف‌کننده</span><span>${money(r)}</span></div><div class="sbkv"><span>سود ناخالص (تخمینی)</span><span>${money(r-w)}، ${pct(mg(w,r))}</span></div><div>${m>0?pill('green',fa(m)+' موجود نزد تأمین‌کننده'):pill('red','ناموجود')}</div><p class="hint">مرجوعی: ${esc(p.return_policy||'ثبت نشده')}</p><div class="row" style="margin-top:auto">${stepper(id,left?1:0,left,'cq',p.name)}<button class="btn primary sm" data-act="cAdd" data-id="${id}" ${left?'':'disabled'}>افزودن به سبد</button></div>${inCart?`<a class="hint" href="#cart">${fa(inCart)} عدد در سبد شماست</a>`:''}</article>`;
+}
 function sbRenderCat(){
+ if($('#sb-cart'))return cartRender();
  const el=$('#sb-cat');if(!el)return;
  el.setAttribute('aria-busy',SB.cat==='loading');
  if(SB.cat==='loading')el.innerHTML='<section class="card" role="status">در حال دریافت کالاها از پایگاه داده…</section>';
  else if(SB.cat==='error')el.innerHTML=`<section class="card" role="alert"><p class="err">${esc(SB.catErr)}</p><p class="hint">هیچ کالای جایگزینی نمایش داده نمی‌شود.</p><button class="btn primary" data-act="sbReload">تلاش دوباره</button></section>`;
- else if(!SB.rows.length)el.innerHTML='<section class="card" role="status">اتصال برقرار است، اما هیچ کالایی در کاتالوگ ثبت نشده است. <button class="btn sm" data-act="sbReload">تازه‌سازی</button></section>';
- else el.innerHTML=`<div class="row" style="margin-bottom:10px"><span class="pill green" role="status">متصل: ${fa(SB.rows.length)} کالا از پایگاه داده</span><button class="btn sm ghost" data-act="sbReload">تازه‌سازی</button></div><div class="sbgrid">${SB.rows.map(p=>`<article class="card"><h3>${esc(p.name)}</h3><p class="hint">${esc(p.brand)}، ${esc(p.category)}</p><div class="kv"><span>قیمت عمده</span><b>${money(Number(p.wholesale_price))}</b></div><div class="kv"><span>قیمت مصرف‌کننده</span><span>${money(Number(p.retail_price))}</span></div><div class="kv"><span>موجودی تأمین‌کننده</span><span>${fa(Number(p.available_stock))}</span></div><p class="hint">${esc(p.return_policy)}</p></article>`).join('')}</div>`;
+ else if(!SB.rows.length)el.innerHTML='<section class="card" role="status">کالایی در کاتالوگ ثبت نشده است. <button class="btn sm" data-act="sbReload">تازه‌سازی</button></section>';
+ else{const q=norm(ui.cq),list=SB.rows.filter(p=>(ui.ccat==='all'||p.category===ui.ccat)&&norm(p.name+p.brand).includes(q));
+  el.innerHTML=`<div class="row" style="margin-bottom:10px"><span class="hint" role="status">${fa(list.length)} از ${fa(SB.rows.length)} کالا</span><button class="btn sm ghost" data-act="sbReload">تازه‌سازی</button></div>${list.length?`<div class="sbgrid">${list.map(card).join('')}</div>`:'<section class="card">کالایی با این جستجو یا دسته پیدا نشد.</section>'}`;}
 }
-ROUTES.catalog=()=>`<div class="stack"><div class="ph"><div><h1>کاتالوگ عمده‌فروشی</h1><p>کالاهای تأمین‌کننده، جدا از موجودی فروشگاه شما. ثبت سفارش هنوز فعال نیست.</p></div></div><section class="card" id="sb-auth"></section><div id="sb-cat"></div></div>`;
+const catChips=()=>['all',...CATS].map(c=>`<button class="chip" data-act="cCat" data-v="${c}" aria-pressed="${ui.ccat===c}">${c==='all'?'همه':c}</button>`).join('');
+function cartRender(){
+ const el=$('#sb-cart');
+ if(!CART.length){el.innerHTML='<section class="card"><p>سبد خرید خالی است.</p><a class="btn primary" href="#catalog">دیدن کاتالوگ</a></section>';return;}
+ const ok=SB.cat==='ok';let total=0,blocked=!ok,changed=false;
+ const lines=CART.map(i=>{
+  const p=ok&&live(i.id),gone=ok&&(!p||maxQty(p)<=0),price=p?Number(p.wholesale_price):i.price,diff=p&&price!==i.price;
+  if(gone)blocked=true;if(diff){blocked=changed=true;}if(!gone)total+=price*i.qty;
+  return `<div class="line"><div><b>${esc(i.name)}</b><div class="hint">${esc(i.brand)}، واحد ${money(price)}</div>${gone?pill('red','دیگر موجود نیست؛ آن را حذف کنید'):''}${diff?pill('orange','قیمت تغییر کرد: قبلاً '+money(i.price)):''}${i.was?pill('orange','تعداد به‌دلیل کاهش موجودی از '+fa(i.was)+' به '+fa(i.qty)+' رسید'):''}</div>${p&&!gone?stepper(i.id,i.qty,maxQty(p),'kq',i.name):`<span>${fa(i.qty)} عدد</span>`}<b>${gone?'—':money(price*i.qty)}</b><button class="btn sm ghost" data-act="cDel" data-id="${i.id}">حذف</button></div>`;}).join('');
+ el.innerHTML=`${SB.cat==='error'?`<section class="card" role="alert"><p class="err">${esc(SB.catErr)}</p><p class="hint">قیمت‌ها آخرین مقادیر دیده‌شده‌اند و تأیید نشده‌اند.</p><button class="btn sm primary" data-act="sbReload">تلاش دوباره</button></section>`:!ok?'<p class="hint" role="status">در حال بررسی قیمت و موجودی…</p>':''}<section class="card">${lines}<div class="sbkv" style="padding-top:14px"><b>جمع تخمینی سفارش</b><span class="price">${money(total)}</span></div><div class="row" style="margin-top:12px">${changed?'<button class="btn" data-act="cAccept">پذیرفتن قیمت‌های جدید</button>':''}<button class="btn sm ghost" data-act="sbReload">بررسی دوبارهٔ قیمت و موجودی</button><button class="btn primary" data-act="checkout" ${blocked?'disabled':''}>ادامهٔ ثبت سفارش</button></div><p class="hint">افزودن به سبد موجودی را رزرو یا کم نمی‌کند.</p></section>`;
+}
+ROUTES.catalog=()=>`<div class="stack"><div class="ph"><div><h1>کاتالوگ عمده‌فروشی</h1><p>کالاهای تأمین‌کننده، جدا از موجودی فروشگاه شما.</p></div></div><details class="card"><summary>حساب کاربری و ورود</summary><div id="sb-auth"></div></details><input class="inp" id="sb-q" type="search" placeholder="جستجوی نام یا برند" aria-label="جستجوی کالا" value="${esc(ui.cq)}"><div class="chips" id="sb-chips">${catChips()}</div><div id="sb-cat"></div></div>`;
+ROUTES.cart=()=>'<div class="stack"><div class="ph"><div><h1>سبد خرید</h1><p>ثبت سفارش در مرحلهٔ بعد فعال می‌شود.</p></div></div><div id="sb-cart"></div></div>';
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const a=t.dataset.act,id=Number(t.dataset.id);
+ if(a==='cCat'){ui.ccat=t.dataset.v;$('#sb-chips').innerHTML=catChips();sbRenderCat();}
+ else if(a==='cq'){const i=$(`[data-qty="cq"][data-id="${id}"]`),p=live(id);if(!p)return;const m=maxQty(p)-((CART.find(x=>x.id===id)||{}).qty||0);i.value=fa(Math.max(1,Math.min(m,(parseN(i.value)||0)+Number(t.dataset.d))));}
+ else if(a==='cAdd'){cartAdd(id,parseN($(`[data-qty="cq"][data-id="${id}"]`).value));}
+ else if(a==='kq'){const i=CART.find(x=>x.id===id);if(i)cartSet(id,i.qty+Number(t.dataset.d));}
+ else if(a==='cDel'){CART=CART.filter(x=>x.id!==id);cartSave();sbRenderCat();}
+ else if(a==='cAccept'){CART.forEach(i=>{const p=live(i.id);if(p)i.price=Number(p.wholesale_price);});cartSave();sbRenderCat();}
+ else if(a==='checkout'){toast('ثبت سفارش هنوز فعال نیست. چیزی ارسال نشد.');}
+ else if(a==='more'){openModal(`<div class="dlg-b"><div class="dlg-h"><h3>بخش‌های دیگر</h3><button class="btn sm ghost" data-act="close">بستن</button></div><div class="more">${NAV.filter(n=>!MAIN.includes(n.r)).map(n=>`<a class="btn" href="#${n.r}" data-act="close">${ic(n.i,18)}${n.s}</a>`).join('')}</div></div>`);}
+});
+document.addEventListener('input',e=>{if(e.target.id==='sb-q'){ui.cq=e.target.value;sbRenderCat();}});
+document.addEventListener('change',e=>{if(e.target.dataset.qty==='kq')cartSet(Number(e.target.dataset.id),parseN(e.target.value));});
+document.addEventListener('error',e=>{if(e.target.matches&&e.target.matches('.pimg img'))e.target.remove();},true);
+window.addEventListener('storage',e=>{if(e.key===CKEY){CART=cartRead();renderNav();sbRenderCat();}});
 async function sbSignIn(form){
  if(SB.busy)return;
  const email=form.elements.email.value.trim(),password=form.elements.password.value,btn=form.querySelector('button'),out=form.parentElement.querySelector('.err');
