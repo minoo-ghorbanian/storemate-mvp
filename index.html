@@ -283,22 +283,17 @@ summary{cursor:pointer;font-weight:700}
 @media(max-width:600px){.fab span{display:none}}
 @media(max-width:420px){.top{gap:6px}.top .demo{display:none}}
 @media(max-width:350px){.top .wm small{display:none}}
-.acct{display:inline-flex;align-items:center;gap:6px;min-height:40px;max-width:190px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:600;font-size:13.5px;white-space:nowrap}
-.acct span{overflow:hidden;text-overflow:ellipsis}
-.pimg svg.cat{width:72px;height:72px}
-.c-dairy{background:var(--soft);color:var(--brand-text)}.c-drink{background:var(--brand-soft);color:var(--brand-text)}.c-snack{background:var(--gold-soft);color:var(--gold-ink)}
-.c-can{background:var(--bad-soft);color:var(--bad-ink)}.c-staple{background:var(--warn-soft);color:var(--warn-ink)}.c-clean{background:var(--ok-soft);color:var(--ok-ink)}
-.admstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.bigno{font-size:26px;font-weight:800;direction:ltr;unicode-bidi:isolate}
 </style>
 <div class="shell" id="shell">
   <aside class="side" id="side">
     <div id="side-logo"></div>
     <nav class="nav" id="nav" aria-label="منوی اصلی"></nav>
+    <div class="side-foot"><b>نسخهٔ نمایشی</b>همهٔ قیمت‌ها، تعدادها و آمارها نمونه و آزمایشی هستند.</div>
   </aside>
   <div class="content">
     <header class="top" id="top"></header>
     <main class="main" id="screen" tabindex="-1"></main>
+    <footer class="foot">StoreMate · استورمیت — نسخهٔ نمایشی. داده‌ها آزمایشی هستند. فقط ورود و کاتالوگ عمده‌فروشی به سرور وصل است و دستیار، هوش مصنوعی واقعی نیست.</footer>
   </div>
 </div>
 <nav class="bnav" id="bnav" aria-label="ناوبری"></nav>
@@ -334,8 +329,6 @@ const persianParts=()=>{try{const f=new Intl.DateTimeFormat('en-US-u-nu-latn-ca-
 
 /* ---------- icons ---------- */
 const I={
- user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
- shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/>',
  cart:'<path d="M3 4h2l2.5 11h10L20 7H6M9 20h.01M17 20h.01"/>',
  store:'<path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/>',
 home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
@@ -458,14 +451,13 @@ function areaChart(vals,labels,tips){
 /* ---------- shell ---------- */
 const NAV=[{r:'home',f:'داشبورد',s:'خانه',i:'home'},{r:'brands',f:'مشاور هوشمند برند',s:'برندها',i:'scale'},{r:'returns',f:'یادآور مرجوعی',s:'مرجوعی',i:'undo'},{r:'inventory',f:'مدیریت محصولات',s:'محصولات',i:'box'},{r:'catalog',f:'کاتالوگ عمده‌فروشی',s:'کاتالوگ',i:'store'},{r:'cart',f:'سبد خرید',s:'سبد',i:'cart'},{r:'reports',f:'گزارش‌ها',s:'گزارش',i:'chart'},{r:'prefs',f:'تنظیمات',s:'تنظیمات',i:'sliders'}];
 const ROUTES={};
-const curRoute=()=>{const h=location.hash.replace('#','');const r=h.split('/')[0];return ROUTES[r]?r:'home';};
+const curRoute=()=>{const h=location.hash.replace('#','');return ROUTES[h]?h:'home';};
 function nav(r){if(location.hash==='#'+r)renderScreen();else location.hash=r;}
-const navItems=()=>SB.role==='admin'?NAV.concat({r:'admin',f:'پنل مدیریت',s:'مدیریت',i:'shield'}):NAV;
 function renderNav(){
  const r=curRoute();
  $('#side-logo').innerHTML=logoH(44);
  const cn=cartCount(),link=(n,sz,l)=>`<a href="#${n.r}" ${n.r===r?'aria-current="page"':''}>${ic(n.i,sz)}<span>${l}</span>${n.r==='cart'&&cn?`<span class="cnt" aria-label="${fa(cn)} عدد در سبد">${cn>99?'۹۹+':fa(cn)}</span>`:''}</a>`;
- $('#nav').innerHTML=navItems().map(n=>link(n,20,n.f)).join('');
+ $('#nav').innerHTML=NAV.map(n=>link(n,20,n.f)).join('');
  $('#bnav').innerHTML=MAIN.map(k=>NAV.find(n=>n.r===k)).map(n=>link(n,22,n.s)).join('')+`<button data-act="more">${ic('sliders',22)}<span>بیشتر</span></button>`;
  $('#fab').innerHTML=ic('spark',22)+'<span>دستیار استورمیت</span>';
 }
@@ -475,9 +467,9 @@ function renderTop(){
  <div class="top-greet"><b>سلام، خوش آمدید</b><span>${esc(S.set.store)} · ${pf(T0,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span></div>
  <span class="sp"></span><span class="demo">نسخهٔ نمایشی</span>
  <div id="bellwrap"><button class="ib bell" data-act="bell" aria-label="اعلان‌ها" aria-expanded="false">${ic('bell',22)}${cnt?`<span class="dot">${fa(cnt)}</span>`:''}</button></div>
- <button class="acct" data-act="goAccount" aria-label="${SB.user?'حساب کاربری':'ورود'}">${ic('user',18)}<span>${SB.user?(SB.role==='admin'?'مدیر':'حساب من'):'ورود'}</span></button>`;
+ <button class="avatar" data-act="goPrefs" aria-label="پروفایل کاربر">${esc(S.set.owner.trim().charAt(0)||'ک')}</button>`;
 }
-function renderScreen(){const r=curRoute();$('#screen').innerHTML=ROUTES[r]();if(r==='brands')refreshAdvisor();if(r==='catalog'||r==='cart'||r==='checkout')sbLoad();if(r==='account'){sbEnsure();sbRenderAuth();}if(r==='checkout')coRender();if(r==='order')orderLoad();if(r==='admin')adminOpenPage();window.scrollTo(0,0);}
+function renderScreen(){const r=curRoute();$('#screen').innerHTML=ROUTES[r]();if(r==='brands')refreshAdvisor();if(r==='catalog')sbOpenCatalog();if(r==='cart')sbLoad();window.scrollTo(0,0);}
 function renderAll(){renderTop();renderNav();renderScreen();}
 
 /* ---------- home ---------- */
@@ -747,7 +739,7 @@ const SB_URL='https://qgowfedfokiquntmqrdh.supabase.co';
 const SB_KEY='sb_publishable_ADZlxvHSOslCrZr2EH6-QQ_Va4tatU2';
 const SB_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js';
 // Kept in memory only, never merged into S (the store's own inventory).
-const SB={client:null,boot:null,ready:false,authErr:false,user:null,role:null,busy:false,msg:'',cat:'idle',rows:[],catErr:'',seq:0,roleSeq:0,initErr:false,coBusy:false,coErr:''};
+const SB={client:null,boot:null,ready:false,authErr:false,user:null,role:null,busy:false,msg:'',cat:'idle',rows:[],catErr:'',seq:0,roleSeq:0};
 
 function sbFetch(url,opt={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
  if(opt.signal)opt.signal.addEventListener('abort',()=>c.abort());
@@ -770,7 +762,7 @@ function sbInit(){
 function sbSession(session){
  const u=session&&session.user||null,same=(u&&u.id)===(SB.user&&SB.user.id);
  if(same){sbRenderAuth();return;}
- SB.user=u;SB.role=null;SB.roleSeq++;SB.msg='';SB.coErr='';ui.co={};adminReset();closeModal();sbAuthChanged();
+ SB.user=u;SB.role=null;SB.roleSeq++;sbRenderAuth();
  if(u)sbRole();
 }
 // The role comes from the database, never from the email address.
@@ -779,17 +771,7 @@ async function sbRole(){
  let role='unknown';
  try{const {data,error}=await SB.client.rpc('is_admin');if(!error)role=data===true?'admin':'buyer';}catch(e){}
  if(n!==SB.roleSeq)return;
- SB.role=role;sbAuthChanged();
-}
-// Redraw everything that depends on who is signed in.
-function sbAuthChanged(){
- renderTop();renderNav();
- const r=curRoute();
- if(r==='account')sbRenderAuth();else if(r==='checkout')coRender();else if(r==='order')orderLoad();else if(r==='admin')adminOpenPage();
-}
-function sbEnsure(){
- SB.initErr=false;
- sbInit().then(()=>{sbAuthChanged();},()=>{SB.initErr=true;sbRenderAuth();if(curRoute()==='checkout')coRender();if(curRoute()==='admin')adminRender();if(curRoute()==='order')orderLoad();});
+ SB.role=role;sbRenderAuth();
 }
 async function sbLoad(){
  const n=++SB.seq;SB.cat='loading';SB.rows=[];SB.catErr='';sbRenderCat();
@@ -801,21 +783,22 @@ async function sbLoad(){
   else rows=data;
  }catch(e){err=e.message==='LIB'?'کتابخانهٔ Supabase بارگذاری نشد. اینترنت یا مسدودکننده را بررسی کنید.':'اتصال به سرور راه‌اندازی نشد.';}
  if(n!==SB.seq)return;
- SB.rows=rows;SB.catErr=err;SB.cat=err?'error':'ok';if(!err)cartSync();sbRenderCat();
+ SB.rows=rows;SB.catErr=err;SB.cat=err?'error':'ok';if(!err)cartSync();sbRenderCat();sbRenderAuth();
 }
+function sbOpenCatalog(){sbRenderAuth();sbLoad();}
 function sbRenderAuth(){
  const el=$('#sb-auth');if(!el)return;
  let state,html;
  if(SB.user){
   state='in:'+SB.user.id+SB.role;
   const pill_={admin:'<span class="pill gold">مدیر سامانه</span>',buyer:'<span class="pill green">خریدار</span>',loading:'<span class="pill gray">در حال بررسی نقش…</span>',unknown:'<span class="pill orange">نقش مشخص نشد</span>'}[SB.role]||'';
-  html=`<div class="ch"><h2>حساب کاربری</h2>${pill_}</div><p class="ltr">${esc(SB.user.email||'')}</p><div class="row" style="margin-top:10px">${SB.role==='admin'?'<a class="btn primary sm" href="#admin">پنل مدیریت</a>':''}${cartCount()?'<a class="btn sm" href="#checkout">ادامهٔ ثبت سفارش</a>':''}<a class="btn sm ghost" href="#catalog">کاتالوگ</a>${SB.role==='unknown'?'<button class="btn sm" data-act="sbRole">بررسی دوبارهٔ نقش</button>':''}<button class="btn sm ghost" data-act="sbOut">خروج</button></div><p class="err" role="alert">${esc(SB.msg)}</p>`;
+  html=`<div class="ch"><h2>حساب کاربری</h2>${pill_}</div><p class="ltr">${esc(SB.user.email||'')}</p><div class="row" style="margin-top:10px">${SB.role==='unknown'?'<button class="btn sm" data-act="sbRole">بررسی دوبارهٔ نقش</button>':''}<button class="btn sm ghost" data-act="sbOut">خروج</button></div><p class="err" role="alert">${esc(SB.msg)}</p>`;
  }else if(SB.ready){
   state='form';
   html=`<div class="ch"><h2>ورود خریدار یا مدیر</h2></div><form id="login-form" class="fgrid"><label class="fld"><span>ایمیل</span><input class="inp" name="email" type="email" dir="ltr" autocomplete="username" required></label><label class="fld"><span>رمز عبور</span><input class="inp" name="password" type="password" dir="ltr" autocomplete="current-password" required></label><div class="span2"><button class="btn primary" type="submit">ورود</button></div></form><p class="err" role="alert">${esc(SB.authErr?'بازیابی نشست قبلی ناموفق بود. دوباره وارد شوید.':SB.msg)}</p>`;
  }else{
-  state='wait'+SB.initErr;
-  html=SB.initErr?'<p class="err" role="alert">اتصال به سرور برقرار نشد.</p><button class="btn sm primary" data-act="sbRetry">تلاش دوباره</button>':'<p class="hint" role="status">در حال آماده‌سازی ورود…</p>';
+  state='wait'+SB.cat;
+  html=`<p class="hint">${SB.cat==='error'?'ورود تا برقراری اتصال در دسترس نیست.':'در حال آماده‌سازی ورود…'}</p>`;
  }
  // Do not rebuild an unchanged form: that would erase what the user is typing.
  if(el.dataset.state===state&&state==='form')return;
@@ -846,11 +829,10 @@ const norm=s=>toLatin(s).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200
 ui.cq='';ui.ccat='all';
 function card(p){
  const id=Number(p.id),w=Number(p.wholesale_price),r=Number(p.retail_price),m=maxQty(p),inCart=(CART.find(i=>i.id===id)||{}).qty||0,left=Math.max(0,m-inCart);
- return `<article class="card"><div class="pimg ${catStyle(p.category)}">${catArt(p.category)}${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:''}</div><h3>${esc(p.name)}</h3><p class="hint">${esc(p.brand)}، ${esc(p.category)}</p><div class="sbkv"><span>قیمت عمده</span><span class="price">${money(w)}</span></div><div class="sbkv"><span>مصرف‌کننده</span><span>${money(r)}</span></div><div class="sbkv"><span>سود ناخالص (تخمینی)</span><span>${money(r-w)}، ${pct(mg(w,r))}</span></div><div>${m>0?pill('green',fa(m)+' موجود نزد تأمین‌کننده'):pill('red','ناموجود')}</div><p class="hint">مرجوعی: ${esc(p.return_policy||'ثبت نشده')}</p><div class="row" style="margin-top:auto">${stepper(id,left?1:0,left,'cq',p.name)}<button class="btn primary sm" data-act="cAdd" data-id="${id}" ${left?'':'disabled'}>افزودن به سبد</button></div>${inCart?`<a class="hint" href="#cart">${fa(inCart)} عدد در سبد شماست</a>`:''}</article>`;
+ return `<article class="card"><div class="pimg">${ic('box',36)}${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:''}</div><h3>${esc(p.name)}</h3><p class="hint">${esc(p.brand)}، ${esc(p.category)}</p><div class="sbkv"><span>قیمت عمده</span><span class="price">${money(w)}</span></div><div class="sbkv"><span>مصرف‌کننده</span><span>${money(r)}</span></div><div class="sbkv"><span>سود ناخالص (تخمینی)</span><span>${money(r-w)}، ${pct(mg(w,r))}</span></div><div>${m>0?pill('green',fa(m)+' موجود نزد تأمین‌کننده'):pill('red','ناموجود')}</div><p class="hint">مرجوعی: ${esc(p.return_policy||'ثبت نشده')}</p><div class="row" style="margin-top:auto">${stepper(id,left?1:0,left,'cq',p.name)}<button class="btn primary sm" data-act="cAdd" data-id="${id}" ${left?'':'disabled'}>افزودن به سبد</button></div>${inCart?`<a class="hint" href="#cart">${fa(inCart)} عدد در سبد شماست</a>`:''}</article>`;
 }
 function sbRenderCat(){
  if($('#sb-cart'))return cartRender();
- if($('#sb-checkout'))return coRender();
  const el=$('#sb-cat');if(!el)return;
  el.setAttribute('aria-busy',SB.cat==='loading');
  if(SB.cat==='loading')el.innerHTML='<section class="card" role="status">در حال دریافت کالاها از پایگاه داده…</section>';
@@ -870,8 +852,8 @@ function cartRender(){
   return `<div class="line"><div><b>${esc(i.name)}</b><div class="hint">${esc(i.brand)}، واحد ${money(price)}</div>${gone?pill('red','دیگر موجود نیست؛ آن را حذف کنید'):''}${diff?pill('orange','قیمت تغییر کرد: قبلاً '+money(i.price)):''}${i.was?pill('orange','تعداد به‌دلیل کاهش موجودی از '+fa(i.was)+' به '+fa(i.qty)+' رسید'):''}</div>${p&&!gone?stepper(i.id,i.qty,maxQty(p),'kq',i.name):`<span>${fa(i.qty)} عدد</span>`}<b>${gone?'—':money(price*i.qty)}</b><button class="btn sm ghost" data-act="cDel" data-id="${i.id}">حذف</button></div>`;}).join('');
  el.innerHTML=`${SB.cat==='error'?`<section class="card" role="alert"><p class="err">${esc(SB.catErr)}</p><p class="hint">قیمت‌ها آخرین مقادیر دیده‌شده‌اند و تأیید نشده‌اند.</p><button class="btn sm primary" data-act="sbReload">تلاش دوباره</button></section>`:!ok?'<p class="hint" role="status">در حال بررسی قیمت و موجودی…</p>':''}<section class="card">${lines}<div class="sbkv" style="padding-top:14px"><b>جمع تخمینی سفارش</b><span class="price">${money(total)}</span></div><div class="row" style="margin-top:12px">${changed?'<button class="btn" data-act="cAccept">پذیرفتن قیمت‌های جدید</button>':''}<button class="btn sm ghost" data-act="sbReload">بررسی دوبارهٔ قیمت و موجودی</button><button class="btn primary" data-act="checkout" ${blocked?'disabled':''}>ادامهٔ ثبت سفارش</button></div><p class="hint">افزودن به سبد موجودی را رزرو یا کم نمی‌کند.</p></section>`;
 }
-ROUTES.catalog=()=>`<div class="stack"><div class="ph"><div><h1>کاتالوگ عمده‌فروشی</h1><p>کالاهای تأمین‌کننده، جدا از موجودی فروشگاه شما.</p></div></div><input class="inp" id="sb-q" type="search" placeholder="جستجوی نام یا برند" aria-label="جستجوی کالا" value="${esc(ui.cq)}"><div class="chips" id="sb-chips">${catChips()}</div><div id="sb-cat"></div></div>`;
-ROUTES.cart=()=>'<div class="stack"><div class="ph"><div><h1>سبد خرید</h1><p>قیمت و موجودی از پایگاه داده بررسی می‌شود.</p></div></div><div id="sb-cart"></div></div>';
+ROUTES.catalog=()=>`<div class="stack"><div class="ph"><div><h1>کاتالوگ عمده‌فروشی</h1><p>کالاهای تأمین‌کننده، جدا از موجودی فروشگاه شما.</p></div></div><details class="card"><summary>حساب کاربری و ورود</summary><div id="sb-auth"></div></details><input class="inp" id="sb-q" type="search" placeholder="جستجوی نام یا برند" aria-label="جستجوی کالا" value="${esc(ui.cq)}"><div class="chips" id="sb-chips">${catChips()}</div><div id="sb-cat"></div></div>`;
+ROUTES.cart=()=>'<div class="stack"><div class="ph"><div><h1>سبد خرید</h1><p>ثبت سفارش در مرحلهٔ بعد فعال می‌شود.</p></div></div><div id="sb-cart"></div></div>';
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const a=t.dataset.act,id=Number(t.dataset.id);
  if(a==='cCat'){ui.ccat=t.dataset.v;$('#sb-chips').innerHTML=catChips();sbRenderCat();}
  else if(a==='cq'){const i=$(`[data-qty="cq"][data-id="${id}"]`),p=live(id);if(!p)return;const m=maxQty(p)-((CART.find(x=>x.id===id)||{}).qty||0);i.value=fa(Math.max(1,Math.min(m,(parseN(i.value)||0)+Number(t.dataset.d))));}
@@ -879,8 +861,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  else if(a==='kq'){const i=CART.find(x=>x.id===id);if(i)cartSet(id,i.qty+Number(t.dataset.d));}
  else if(a==='cDel'){CART=CART.filter(x=>x.id!==id);cartSave();sbRenderCat();}
  else if(a==='cAccept'){CART.forEach(i=>{const p=live(i.id);if(p)i.price=Number(p.wholesale_price);});cartSave();sbRenderCat();}
- else if(a==='checkout'){nav('checkout');}
- else if(a==='more'){openModal(`<div class="dlg-b"><div class="dlg-h"><h3>بخش‌های دیگر</h3><button class="btn sm ghost" data-act="close">بستن</button></div><div class="more">${navItems().filter(n=>!MAIN.includes(n.r)).map(n=>`<a class="btn" href="#${n.r}" data-act="close">${ic(n.i,18)}${n.s}</a>`).join('')}</div></div>`);}
+ else if(a==='checkout'){toast('ثبت سفارش هنوز فعال نیست. چیزی ارسال نشد.');}
+ else if(a==='more'){openModal(`<div class="dlg-b"><div class="dlg-h"><h3>بخش‌های دیگر</h3><button class="btn sm ghost" data-act="close">بستن</button></div><div class="more">${NAV.filter(n=>!MAIN.includes(n.r)).map(n=>`<a class="btn" href="#${n.r}" data-act="close">${ic(n.i,18)}${n.s}</a>`).join('')}</div></div>`);}
 });
 document.addEventListener('input',e=>{if(e.target.id==='sb-q'){ui.cq=e.target.value;sbRenderCat();}});
 document.addEventListener('change',e=>{if(e.target.dataset.qty==='kq')cartSet(Number(e.target.dataset.id),parseN(e.target.value));});
@@ -891,201 +873,17 @@ async function sbSignIn(form){
  const email=form.elements.email.value.trim(),password=form.elements.password.value,btn=form.querySelector('button'),out=form.parentElement.querySelector('.err');
  SB.busy=true;btn.disabled=true;btn.textContent='در حال ورود…';out.textContent='';SB.msg='';SB.authErr=false;
  let msg='';
- try{const c=await sbInit();const {data,error}=await c.auth.signInWithPassword({email,password});
-  if(!error)sbSession(data.session);
+ try{const c=await sbInit();const {error}=await c.auth.signInWithPassword({email,password});
   if(error)msg=error.code==='invalid_credentials'?'ایمیل یا رمز عبور نادرست است.':error.code==='email_not_confirmed'?'ایمیل این حساب هنوز تأیید نشده است.':error.status===429?'تلاش‌ها زیاد بود. کمی بعد دوباره امتحان کنید.':'ورود ناموفق بود. اتصال را بررسی کنید.';
  }catch(e){msg='اتصال به سرور برقرار نشد.';}
  SB.busy=false;
  if(msg){out.textContent=msg;btn.disabled=false;btn.textContent='ورود';form.elements.password.value='';}
- else if(ui.after){const to=ui.after;ui.after=null;nav(to);}
 }
 async function sbSignOut(){
  SB.msg='';
  try{const {error}=await SB.client.auth.signOut({scope:'local'});if(error)throw error;sbSession(null);}
  catch(e){SB.msg='خروج انجام نشد. دوباره تلاش کنید.';$('#sb-auth').dataset.state='';sbRenderAuth();}
 }
-
-/* ---------- neutral category art (not product packaging) ---------- */
-const CAT_ART={
- 'لبنیات':['c-dairy','<path d="M26 8h12v8l5 9v28a3 3 0 0 1-3 3H24a3 3 0 0 1-3-3V25l5-9Z"/><path d="M21 34h22M21 46h22"/>'],
- 'نوشیدنی':['c-drink','<path d="M18 16h28l-4 40H22Z"/><path d="M19.5 30h25M36 16l6-10"/>'],
- 'تنقلات':['c-snack','<path d="M18 10h28l-3 6 3 32-3 6H21l-3-6 3-32Z"/><circle cx="32" cy="32" r="8"/>'],
- 'کنسرو و کمپوت':['c-can','<ellipse cx="32" cy="14" rx="16" ry="6"/><path d="M16 14v36c0 3 7 6 16 6s16-3 16-6V14M16 26c0 3 7 6 16 6s16-3 16-6"/>'],
- 'مواد اولیه':['c-staple','<path d="M22 18c-8 8-10 20-8 34 1 3 3 4 6 4h24c3 0 5-1 6-4 2-14 0-26-8-34ZM22 18l-3-9h26l-3 9ZM32 30v16M26 36l6 6 6-6"/>'],
- 'شوینده و بهداشتی':['c-clean','<path d="M24 24h16v30a3 3 0 0 1-3 3H27a3 3 0 0 1-3-3ZM28 24v-9h8v9M28 15h-9l-3 5M46 10v.5M50 18v.5M44 20v.5"/>']};
-const catStyle=c=>(CAT_ART[c]||['c-dairy'])[0];
-const catArt=c=>`<svg class="cat" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(CAT_ART[c]||['', '<rect x="14" y="18" width="36" height="34" rx="4"/>'])[1]}</svg>`;
-
-/* ---------- checkout: the only write is the place_order database function ---------- */
-ui.co={};ui.after=null;
-const PKEY=()=>'storemate.pending.'+(SB.user&&SB.user.id);
-let pendMem={};
-// A request whose result is unknown is kept, so a retry reuses the same idempotency key.
-function pendGet(){if(!SB.user)return null;try{return JSON.parse(localStorage.getItem(PKEY()))||pendMem[PKEY()]||null;}catch(e){return pendMem[PKEY()]||null;}}
-function pendSet(k,v){if(v)pendMem[k]=v;else delete pendMem[k];try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k);}catch(e){}}
-const CO_FIELDS=[['store','نام فروشگاه','organization'],['name','نام و نام خانوادگی تحویل‌گیرنده','name'],['phone','تلفن (۱۱ رقم، شروع با ۰)','tel'],['address','نشانی تحویل','street-address']];
-function coValues(){const g=k=>String(ui.co[k]||'').trim();return {store:g('store'),name:g('name'),phone:toLatin(g('phone')).replace(/[\s-]/g,''),address:g('address')};}
-// Same rules as the database, which checks them again.
-function coCheck(v){
- if(v.store.length<2||v.store.length>100)return 'نام فروشگاه را وارد کنید (۲ تا ۱۰۰ نویسه).';
- if(v.name.length<2||v.name.length>100)return 'نام تحویل‌گیرنده را وارد کنید (۲ تا ۱۰۰ نویسه).';
- if(!/^0\d{10}$/.test(v.phone))return 'تلفن باید ۱۱ رقم و با ۰ شروع شود.';
- if(v.address.length<10||v.address.length>500)return 'نشانی را کامل‌تر بنویسید (۱۰ تا ۵۰۰ نویسه).';
- return '';
-}
-const coBlocked=()=>CART.some(i=>{const p=live(i.id);return !p||i.qty>maxQty(p)||Number(p.wholesale_price)!==i.price;});
-const coTotal=()=>CART.reduce((n,i)=>n+i.price*i.qty,0);
-const coItems=()=>`<section class="card"><div class="ch"><h2>خلاصهٔ سبد</h2><a class="link" href="#cart">ویرایش سبد</a></div>${CART.map(i=>`<div class="sbkv" style="padding:6px 0"><span>${esc(i.name)} <span class="hint">× ${fa(i.qty)}</span></span><b>${money(i.price*i.qty)}</b></div>`).join('')}<div class="sbkv" style="padding-top:10px;border-top:1px solid var(--line)"><b>جمع سفارش</b><span class="price">${money(coTotal())}</span></div></section>`;
-function coRender(){
- const el=$('#sb-checkout');if(!el)return;
- const card=h=>{el.innerHTML=`<section class="card">${h}</section>`;};
- if(!SB.ready)return card(SB.initErr?'<p class="err" role="alert">اتصال به سرور برقرار نشد. سبد شما محفوظ است.</p><button class="btn primary" data-act="sbRetry">تلاش دوباره</button>':'<p role="status">در حال اتصال…</p>');
- const pend=pendGet(),err=`<p class="err" id="co-err" role="alert">${esc(SB.coErr)}</p>`;
- if(!SB.user){if(!CART.length)return card('<p>سبد خرید خالی است.</p><a class="btn primary" href="#catalog">دیدن کاتالوگ</a>');
-  return card('<p>برای ثبت درخواست خرید وارد حساب خریدار شوید. سبد شما حفظ می‌شود.</p><button class="btn primary" data-act="coLogin">ورود و ادامه</button>');}
- if(pend)return card(`<p><b>نتیجهٔ ارسال قبلی مشخص نیست.</b></p><p>با دکمهٔ زیر همان درخواست دوباره بررسی می‌شود؛ اگر قبلاً ثبت شده باشد، درخواست تکراری ساخته نمی‌شود.</p>${err}<button class="btn primary" data-act="coResend" ${SB.coBusy?'disabled':''}>${SB.coBusy?'در حال ارسال…':'بررسی و ارسال دوباره'}</button>`);
- if(!CART.length)return card('<p>سبد خرید خالی است.</p><a class="btn primary" href="#catalog">دیدن کاتالوگ</a>');
- if(SB.cat==='error')return card(`<p class="err" role="alert">${esc(SB.catErr)}</p><button class="btn primary" data-act="sbReload">تلاش دوباره</button>`);
- if(SB.cat!=='ok')return card('<p role="status">در حال بررسی قیمت و موجودی…</p>');
- if(coBlocked())return card('<p class="err" role="alert">قیمت یا موجودی بعضی اقلام تغییر کرده است.</p><a class="btn primary" href="#cart">بازبینی سبد</a>');
- el.innerHTML=`<div class="stack">${coItems()}<section class="card"><div class="ch"><h2>اطلاعات تحویل</h2><span class="demo">فقط داده‌های آزمایشی وارد کنید</span></div><form id="co-form" class="fgrid" novalidate>${CO_FIELDS.map(([k,l,a])=>`<label class="fld${k==='address'?' span2':''}"><span>${l}</span>${k==='address'?`<textarea class="inp" rows="3" data-co="${k}" autocomplete="${a}" maxlength="500">${esc(ui.co[k]||'')}</textarea>`:`<input class="inp" data-co="${k}" autocomplete="${a}" maxlength="100" value="${esc(ui.co[k]||'')}" ${k==='phone'?'type="tel" dir="ltr"':''}>`}</label>`).join('')}<div class="span2">${err}<button class="btn primary" type="submit" ${SB.coBusy?'disabled':''}>${SB.coBusy?'در حال ارسال…':'ثبت درخواست خرید'}</button><p class="hint" style="margin-top:8px">پرداختی انجام نمی‌شود و این ثبت تضمین تحویل از سوی تأمین‌کننده نیست.</p></div></form></section></div>`;
-}
-const CO_ERR={INVALID_STORE_NAME:'نام فروشگاه پذیرفته نشد.',INVALID_CUSTOMER_NAME:'نام تحویل‌گیرنده پذیرفته نشد.',INVALID_PHONE:'شمارهٔ تلفن پذیرفته نشد.',INVALID_ADDRESS:'نشانی پذیرفته نشد.',INVALID_ITEMS:'اقلام سبد معتبر نیستند.',INVALID_QUANTITY:'تعداد یکی از اقلام معتبر نیست.',DUPLICATE_PRODUCT:'یک کالا دو بار در سبد آمده است.',PRODUCT_NOT_FOUND:'یکی از کالاها دیگر وجود ندارد.',INSUFFICIENT_STOCK:'موجودی تأمین‌کننده کافی نیست.',NOT_AUTHENTICATED:'نشست شما معتبر نیست. دوباره وارد شوید.'};
-async function coSubmit(){
- if(SB.coBusy||!SB.user)return;
- const uid=SB.user.id,pkey=PKEY();let pend=pendGet();const retry=!!pend;
- SB.coErr='';
- if(!pend){
-  const v=coValues(),bad=coCheck(v);
-  if(bad){SB.coErr=bad;$('#co-err').textContent=bad;return;}
-  if(!CART.length||SB.cat!=='ok'||coBlocked()){coRender();return;}
- }
- SB.coBusy=true;coRender();
- const done=m=>{SB.coBusy=false;SB.coErr=m||'';coRender();};
- if(!retry){
-  // Re-read price and stock so the buyer never confirms an outdated total.
-  let fresh=null;
-  try{const {data,error}=await SB.client.from('products').select('id,wholesale_price,available_stock').in('id',CART.map(i=>i.id));if(!error)fresh=data;}catch(e){}
-  if(!fresh)return done('بررسی قیمت و موجودی ناموفق بود. هیچ درخواستی ارسال نشد.');
-  const changed=CART.some(i=>{const p=fresh.find(x=>Number(x.id)===i.id);return !p||Number(p.wholesale_price)!==i.price||Number(p.available_stock)<i.qty;});
-  if(changed){SB.coBusy=false;toast('قیمت یا موجودی تغییر کرد؛ سبد را بازبینی کنید.');nav('cart');return;}
-  const v=coValues();
-  pend={p_idempotency_key:crypto.randomUUID(),p_store_name:v.store,p_customer_name:v.name,p_phone:v.phone,p_delivery_address:v.address,p_items:CART.map(i=>({product_id:i.id,quantity:i.qty}))};
-  if(!SB.user||SB.user.id!==uid)return done('حساب کاربری تغییر کرد. هیچ درخواستی ارسال نشد.');
-  pendSet(pkey,pend);
- }
- let res;
- try{res=await SB.client.rpc('place_order',pend);}catch(e){res={error:{},status:0};}
- const {data,error,status}=res;
- if(!error&&data&&data.order_id){
-  pendSet(pkey,null);
-  pend.p_items.forEach(x=>{const i=CART.find(c=>c.id===x.product_id);if(i)i.qty-=x.quantity;});
-  CART=CART.filter(i=>i.qty>0);cartSave();ui.co={};SB.coBusy=false;
-  nav('order/'+data.order_id);return;
- }
- const e=error||{},code=String(e.message||'');
- // P0001 is raised by place_order after its duplicate check, so nothing was saved.
- const rejected=e.code==='P0001'||(!retry&&e.code&&status>=400&&status<500);
- if(rejected){
-  pendSet(pkey,null);
-  let m=CO_ERR[code]||'ثبت درخواست ناموفق بود ('+(e.code||status)+').';
-  if(code==='INSUFFICIENT_STOCK'){const p=live(Number(e.details));if(p)m+=' کالا: '+p.name;}
-  done(m+' هیچ درخواستی ثبت نشد.');sbLoad();return;
- }
- done(status===401||e.code==='42501'?'نشست شما معتبر نیست. خارج شوید و دوباره وارد شوید.':'پاسخی از سرور نرسید. دوباره بررسی کنید.');
-}
-
-/* ---------- confirmation page, read back from the database ---------- */
-// The database values stay as they are; labels avoid claiming a supplier did anything.
-const ST={confirmed:['ثبت‌شده','gold'],shipped:['در حال پیگیری','orange'],delivered:['بسته‌شده','green'],cancelled:['لغوشده','red']};
-const stPill=s=>{const x=ST[s]||[s,'gray'];return `<span class="pill ${x[1]}">${esc(x[0])}</span>`;};
-const when=t=>pf(new Date(t),{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
-const ORDER_Q='id,order_number,store_name,customer_name,phone,delivery_address,total_amount,status,created_at,order_items(id,product_name,quantity,unit_price,subtotal)';
-const orderBody=o=>`<div class="stack" style="gap:6px"><div class="sbkv"><span>وضعیت</span>${stPill(o.status)}</div><div class="sbkv"><span>تاریخ ثبت</span><span>${when(o.created_at)}</span></div><div class="sbkv"><span>فروشگاه</span><span>${esc(o.store_name)}</span></div><div class="sbkv"><span>تحویل‌گیرنده</span><span>${esc(o.customer_name)}</span></div><div class="sbkv"><span>تلفن</span><span class="ltr">${fa(esc(o.phone))}</span></div><div><span class="hint">نشانی</span><div>${esc(o.delivery_address)}</div></div></div><div style="margin-top:12px">${(o.order_items||[]).map(i=>`<div class="sbkv" style="padding:8px 0;border-top:1px solid var(--line)"><span>${esc(i.product_name)}<span class="hint" style="display:block">${fa(i.quantity)} × ${money(i.unit_price)}</span></span><b>${money(i.subtotal)}</b></div>`).join('')}<div class="sbkv" style="padding-top:10px;border-top:2px solid var(--line)"><b>جمع کل</b><span class="price">${money(o.total_amount)}</span></div></div>`;
-let ordSeq=0;
-async function orderLoad(){
- const el=$('#sb-order');if(!el)return;
- const n=++ordSeq,id=location.hash.split('/')[1]||'';
- const card=h=>{el.innerHTML=`<section class="card">${h}</section>`;};
- if(!SB.ready)return card(SB.initErr?'<p class="err">اتصال برقرار نشد.</p><button class="btn primary" data-act="sbRetry">تلاش دوباره</button>':'<p role="status">در حال اتصال…</p>');
- if(!SB.user)return card('<p>برای دیدن درخواست وارد شوید.</p><button class="btn primary" data-act="goAccount">ورود</button>');
- card('<p role="status">در حال دریافت درخواست از پایگاه داده…</p>');
- let res;try{res=await SB.client.from('orders').select(ORDER_Q).eq('id',id).maybeSingle();}catch(e){res={error:e};}
- if(n!==ordSeq||!el.isConnected)return;
- if(res.error)return card('<p class="err" role="alert">دریافت درخواست ناموفق بود.</p><button class="btn primary" data-act="ordReload">تلاش دوباره</button>');
- const o=res.data;if(!o)return card('<p>درخواستی با این مشخصات برای حساب شما پیدا نشد.</p>');
- card(`<div style="text-align:center;margin-bottom:14px"><p><b>درخواست خرید شما ثبت شد</b></p><p class="bigno">${esc(o.order_number)}</p><p class="hint">این ثبت به معنی پذیرش یا ارسال توسط تأمین‌کننده نیست و پرداختی انجام نشده است.</p></div>${orderBody(o)}<div class="row" style="margin-top:14px"><a class="btn primary" href="#catalog">بازگشت به کاتالوگ</a>${SB.role==='admin'?'<a class="btn" href="#admin">پنل مدیریت</a>':''}</div>`);
-}
-
-/* ---------- admin panel: RLS and update_order_status enforce access ---------- */
-const ADM={state:'idle',rows:[],count:0,q:'',f:'all',seq:0,busy:false};
-function adminReset(){ADM.state='idle';ADM.rows=[];ADM.count=0;ADM.q='';ADM.f='all';ADM.seq++;ADM.busy=false;}
-function adminOpenPage(){if(SB.role==='admin')adminLoad();else adminRender();}
-async function adminLoad(){
- if(SB.role!=='admin')return adminRender();
- const n=++ADM.seq;ADM.state='loading';adminRender();
- let res;try{res=await SB.client.from('orders').select('id,order_number,store_name,customer_name,phone,total_amount,status,created_at',{count:'exact'}).order('created_at',{ascending:false}).limit(1000);}catch(e){res={error:e};}
- if(n!==ADM.seq)return;
- if(res.error){ADM.state='error';ADM.rows=[];}else{ADM.state='ok';ADM.rows=res.data;ADM.count=res.count==null?res.data.length:res.count;}
- adminRender();
-}
-function adminRender(){
- const el=$('#sb-admin');if(!el)return;
- const card=h=>{el.innerHTML=`<section class="card">${h}</section>`;};
- if(!SB.ready)return card(SB.initErr?'<p class="err">اتصال برقرار نشد.</p><button class="btn primary" data-act="sbRetry">تلاش دوباره</button>':'<p role="status">در حال اتصال…</p>');
- if(!SB.user)return card('<p>این بخش مخصوص مدیر است.</p><button class="btn primary" data-act="admLogin">ورود مدیر</button>');
- if(SB.role==='loading'||SB.role===null)return card('<p role="status">در حال بررسی دسترسی…</p>');
- if(SB.role==='unknown')return card('<p class="err">بررسی دسترسی ناموفق بود.</p><button class="btn primary" data-act="sbRole">تلاش دوباره</button>');
- if(SB.role!=='admin')return card('<p class="err" role="alert">حساب شما دسترسی مدیر ندارد.</p>');
- if(ADM.state==='error')return card('<p class="err" role="alert">دریافت درخواست‌ها ناموفق بود.</p><button class="btn primary" data-act="admReload">تلاش دوباره</button>');
- if(ADM.state!=='ok')return card('<p role="status">در حال دریافت درخواست‌ها…</p>');
- const c=k=>ADM.rows.filter(o=>o.status===k).length,stat=(k,l,v)=>`<button class="kpi" data-act="admFilter" data-v="${k}" aria-pressed="${ADM.f===k}"><span class="kl">${l}</span><span class="kv">${fa(v)}</span></button>`;
- el.innerHTML=`<div class="stack"><div class="admstats">${stat('all','کل درخواست‌ها',ADM.count)}${Object.keys(ST).map(k=>stat(k,ST[k][0],c(k))).join('')}</div>${ADM.count>ADM.rows.length?`<p class="hint">آمار وضعیت‌ها و فهرست فقط ${fa(ADM.rows.length)} درخواست آخر را نشان می‌دهد.</p>`:''}<div class="row"><input id="adm-q" class="inp" type="search" placeholder="جستجوی شماره، فروشگاه، نام یا تلفن" value="${esc(ADM.q)}" aria-label="جستجوی درخواست"><button class="btn ghost sm" data-act="admReload">تازه‌سازی</button></div><section class="card" style="padding:8px 12px"><div class="tw"><table class="tbl"><thead><tr><th>شماره</th><th>فروشگاه</th><th>تحویل‌گیرنده</th><th>تلفن</th><th>مبلغ</th><th>تاریخ</th><th>وضعیت</th><th></th></tr></thead><tbody id="adm-body"></tbody></table></div></section></div>`;
- adminRows();
-}
-function adminRows(){
- const b=$('#adm-body');if(!b)return;
- const q=norm(ADM.q),list=ADM.rows.filter(o=>(ADM.f==='all'||o.status===ADM.f)&&norm([o.order_number,o.store_name,o.customer_name,o.phone].join(' ')).includes(q));
- b.innerHTML=list.map(o=>`<tr><td class="nm"><span class="ltr">${esc(o.order_number)}</span></td><td data-l="فروشگاه">${esc(o.store_name)}</td><td data-l="تحویل‌گیرنده">${esc(o.customer_name)}</td><td data-l="تلفن" class="ltr">${fa(esc(o.phone))}</td><td data-l="مبلغ">${money(o.total_amount)}</td><td data-l="تاریخ">${when(o.created_at)}</td><td data-l="وضعیت">${stPill(o.status)}</td><td class="ac"><button class="btn sm ghost" data-act="admOpen" data-id="${esc(o.id)}">جزئیات</button></td></tr>`).join('')||`<tr><td colspan="8"><div class="empty"><b>${ADM.rows.length?'درخواستی با این شرایط پیدا نشد':'هنوز درخواستی ثبت نشده است'}</b></div></td></tr>`;
-}
-const NEXT={confirmed:[['shipped','شروع پیگیری'],['cancelled','لغو درخواست']],shipped:[['delivered','بستن درخواست']]};
-async function adminDetail(id){
- const head='<div class="dlg-h"><h3>جزئیات درخواست</h3><button class="btn sm ghost" data-act="close">بستن</button></div>';
- openModal(`<div class="dlg-b" id="adm-detail" data-id="${esc(id)}">${head}<p role="status">در حال دریافت…</p></div>`);
- const box=$('#adm-detail');
- let res;try{res=await SB.client.from('orders').select(ORDER_Q).eq('id',id).maybeSingle();}catch(e){res={error:e};}
- if(!box.isConnected)return;
- const o=res.data;
- if(res.error||!o){box.innerHTML=head+'<p class="err" role="alert">دریافت جزئیات ناموفق بود.</p>';return;}
- box.innerHTML=`${head}<p class="bigno">${esc(o.order_number)}</p>${orderBody(o)}<div class="dlg-f">${(NEXT[o.status]||[]).map(([to,l])=>`<button class="btn ${to==='cancelled'?'danger':'primary'}" data-act="admSet" data-id="${esc(o.id)}" data-to="${to}">${l}</button>`).join('')||'<span class="hint">وضعیت این درخواست دیگر تغییر نمی‌کند.</span>'}</div>`;
-}
-function adminAsk(id,to){
- confirmDlg({title:'تغییر وضعیت',text:`وضعیت درخواست به «${ST[to][0]}» تغییر کند؟${to==='cancelled'?' تعداد اقلام به موجودی تأمین‌کننده برمی‌گردد.':''}`,danger:to==='cancelled',run:async()=>{
-  if(ADM.busy)return;ADM.busy=true;
-  let res;try{res=await SB.client.rpc('update_order_status',{p_order_id:id,p_status:to});}catch(e){res={error:{}};}
-  ADM.busy=false;
-  const m=res.error&&res.error.message;
-  toast(!res.error?'وضعیت ذخیره شد.':m==='INVALID_STATUS_CHANGE'?'وضعیت قبلاً تغییر کرده است.':m==='NOT_ADMIN'?'دسترسی مدیر ندارید.':'نتیجه مشخص نشد؛ فهرست را بررسی کنید.');
-  if(curRoute()!=='admin')return;
-  await adminLoad();adminDetail(id);
- }});
-}
-ROUTES.account=()=>'<div class="stack"><div class="ph"><div><h1>ورود و حساب کاربری</h1><p>یک ورود برای خریدار و مدیر.</p></div></div><section class="card" style="max-width:520px"><div id="sb-auth"></div></section></div>';
-ROUTES.checkout=()=>'<div class="stack"><div class="ph"><div><h1>ثبت درخواست خرید</h1><p>بدون پرداخت؛ درخواست در StoreMate ثبت می‌شود.</p></div></div><div id="sb-checkout"></div></div>';
-ROUTES.order=()=>'<div class="stack"><div class="ph"><div><h1>تأیید ثبت درخواست</h1></div></div><div id="sb-order" style="max-width:640px"></div></div>';
-ROUTES.admin=()=>'<div class="stack"><div class="ph"><div><h1>پنل مدیریت درخواست‌ها</h1><p>فقط رکوردهای واقعی پایگاه داده (دادهٔ آزمایشی).</p></div></div><div id="sb-admin"></div></div>';
-document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const a=t.dataset.act,d=t.dataset;
- if(a==='coLogin'){ui.after='checkout';nav('account');}
- else if(a==='admLogin'){ui.after='admin';nav('account');}
- else if(a==='coResend'){coSubmit();}
- else if(a==='sbRetry'){sbEnsure();if(curRoute()==='checkout'){coRender();sbLoad();}}
- else if(a==='ordReload'){orderLoad();}
- else if(a==='admReload'){adminLoad();}
- else if(a==='admFilter'){ADM.f=d.v;adminRender();}
- else if(a==='admOpen'){adminDetail(d.id);}
- else if(a==='admSet'){adminAsk(d.id,d.to);}
-});
-document.addEventListener('input',e=>{if(e.target.dataset.co){ui.co[e.target.dataset.co]=e.target.value;}else if(e.target.id==='adm-q'){ADM.q=e.target.value;adminRows();}});
 
 /* ---------- theme ---------- */
 function applyTheme(){const r=document.documentElement;if(S.set.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.set.theme);}
@@ -1100,7 +898,7 @@ document.addEventListener('click',e=>{
   case 'ovclick':if(e.target===t)closeModal();break;
   case 'close':closeModal();break;
   case 'go':nav(d.r);break;
-  case 'goAccount':ui.after=null;nav('account');break;
+  case 'goPrefs':nav('prefs');break;
   case 'bell':toggleBell();break;
   case 'alertGo':alertGo(+d.i);break;
   case 'task':S.tasks[d.k]=!S.tasks[d.k];save();renderScreen();break;
@@ -1149,17 +947,17 @@ document.addEventListener('input',e=>{
   setPath(p,el.value);save();if(p==='set.store'||p==='set.owner')renderTop();}
 });
 document.addEventListener('focusout',e=>{const el=e.target;if(el.classList&&el.classList.contains('numf')){const n=parseN(el.value);if(!isNaN(n)){const adv=el.dataset.adv,rd=adv==='rd'||el.dataset.bind==='set.low'||el.id==='f-qty'||el.id==='f-exp'||el.id==='f-ret';el.value=rd?fa(n):num(n);}}});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='login-form')sbSignIn(e.target);else if(e.target.id==='co-form')coSubmit();else if(e.target.id==='pform')saveForm();else if(e.target.id==='asst-form'){const i=$('#asst-in');ask(i.value);i.value='';}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='login-form')sbSignIn(e.target);else if(e.target.id==='pform')saveForm();else if(e.target.id==='asst-form'){const i=$('#asst-in');ask(i.value);i.value='';}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#modal-root').innerHTML){if(scanCtx&&scanCtx.from==='form'){const c=scanCtx;scanCtx=null;openForm(c.draft,c.mode);}else closeModal();}else if(!$('#asst').hidden)$('#asst').hidden=true;else closeBell();}});
 /* tooltip */
 const tip=$('#tip');
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.hidden=true;return;}tip.textContent=t.dataset.tip;tip.hidden=false;const w=tip.offsetWidth;let x=e.clientX-w/2;x=Math.max(8,Math.min(innerWidth-w-8,x));tip.style.left=x+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-14)+'px';});
 document.addEventListener('pointerleave',()=>tip.hidden=true,true);
-window.addEventListener('hashchange',()=>{closeBell();closeModal();renderNav();renderScreen();});
+window.addEventListener('hashchange',()=>{closeBell();renderNav();renderScreen();});
 
 /* ---------- init ---------- */
 applyTheme();renderTop();renderNav();renderScreen();
-sbEnsure();
+sbInit().then(sbRenderAuth,()=>{});
 </script>
 
 </body></html>
