@@ -288,7 +288,7 @@ summary{cursor:pointer;font-weight:700}
   <aside class="side" id="side">
     <div id="side-logo"></div>
     <nav class="nav" id="nav" aria-label="منوی اصلی"></nav>
-    <div class="side-foot"><b>نسخهٔ نمایشی</b>همهٔ قیمت‌ها، تعدادها و آمارها نمونه و آزمایشی هستند.</div>
+    <div class="side-foot">همهٔ قیمت‌ها، تعدادها و آمارها نمونه و آزمایشی هستند.</div>
   </aside>
   <div class="content">
     <header class="top" id="top"></header>
@@ -465,7 +465,6 @@ function renderTop(){
  const cnt=getAlerts(true).length;
  $('#top').innerHTML=`<span class="top-logo">${logoH(38)}</span>
  <div class="top-greet"><b>سلام، خوش آمدید</b><span>${esc(S.set.store)} · ${pf(T0,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span></div>
- <span class="sp"></span><span class="demo">نسخهٔ نمایشی</span>
  <div id="bellwrap"><button class="ib bell" data-act="bell" aria-label="اعلان‌ها" aria-expanded="false">${ic('bell',22)}${cnt?`<span class="dot">${fa(cnt)}</span>`:''}</button></div>
  <button class="avatar" data-act="goPrefs" aria-label="پروفایل کاربر">${esc(S.set.owner.trim().charAt(0)||'ک')}</button>`;
 }
@@ -623,7 +622,7 @@ ROUTES.prefs=function(){
   <div class="setrow"><div>واحد پول<small>قیمت‌ها در همهٔ صفحه‌ها تبدیل می‌شوند</small></div><div class="seg"><button data-act="cur" data-v="toman" aria-pressed="${s.cur==='toman'}">تومان</button><button data-act="cur" data-v="rial" aria-pressed="${s.cur==='rial'}">ریال</button></div></div>
   <div class="setrow"><div>پوسته<small>روشن، تیره یا مطابق دستگاه</small></div><div class="seg"><button data-act="theme" data-v="auto" aria-pressed="${s.theme==='auto'}">خودکار</button><button data-act="theme" data-v="light" aria-pressed="${s.theme==='light'}">روشن</button><button data-act="theme" data-v="dark" aria-pressed="${s.theme==='dark'}">تیره</button></div></div>
   <div class="setrow"><div>زبان<small>نسخهٔ انگلیسی هنوز آماده نیست</small></div><div class="seg"><button aria-pressed="true">فارسی</button><button disabled aria-pressed="false">English · به‌زودی</button></div></div></section>
- <section class="card"><div class="ch"><h2>دربارهٔ استورمیت</h2><span class="pill gray">نسخهٔ نمایشی ۰٫۱</span></div>
+ <section class="card"><div class="ch"><h2>دربارهٔ استورمیت</h2><span class="pill gray"> ۰٫۱</span></div>
   <p>استورمیت دستیار هوشمند مدیریت فروشگاه برای خواربارفروشان تازه‌کار است: مقایسهٔ برندها، محاسبهٔ سود و یادآوری مهلت مرجوعی.</p><p class="hint" style="margin:6px 0 14px">تجربه‌ای که هنوز در مدیریت فروشگاه به دست نیاورده‌اید. · Experience Your Store Doesn't Have Yet.</p>
   <div class="logos"><div class="lg light">${logoH(48)}</div><div class="lg dark">${logoH(48)}</div><div class="lg app"><div>${logoMark(72)}${logoMark(44)}${logoMark(28)}</div>آیکن برنامه</div></div>
   <div class="note">${ic('alert',18)}<span>دستیار فقط با قوانین ساده و داده‌های نمونه پاسخ می‌دهد و به هوش مصنوعی واقعی وصل نیست. اسکن بارکد هم شبیه‌سازی است.</span></div>
