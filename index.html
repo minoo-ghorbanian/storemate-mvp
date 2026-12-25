@@ -295,12 +295,12 @@ summary{cursor:pointer;font-weight:700}
   <aside class="side" id="side">
     <div id="side-logo"></div>
     <nav class="nav" id="nav" aria-label="منوی اصلی"></nav>
-    <div class="side-foot"><b>نسخهٔ نمایشی</b>همهٔ قیمت‌ها، تعدادها و آمارها نمونه و آزمایشی هستند.</div>
+    <div class="side-foot"><b>نسخهٔ آزمایشی</b>همهٔ قیمت‌ها، تعدادها و آمارها نمونه و آزمایشی هستند.</div>
   </aside>
   <div class="content">
     <header class="top" id="top"></header>
     <main class="main" id="screen" tabindex="-1"></main>
-    <footer class="foot">StoreMate · استورمیت — نسخهٔ نمایشی. داده‌ها آزمایشی هستند. ورود، کاتالوگ عمده‌فروشی و درخواست‌های خرید در پایگاه داده ثبت می‌شوند؛ بقیهٔ بخش‌ها فقط در همین مرورگر می‌مانند. پرداخت واقعی انجام نمی‌شود و دستیار، هوش مصنوعی واقعی نیست.</footer>
+    <footer class="foot">StoreMate · استورمیت — نسخهٔ آزمایشی. داده‌ها آزمایشی هستند. ورود، کاتالوگ عمده‌فروشی و درخواست‌های خرید در پایگاه داده ثبت می‌شوند؛ بقیهٔ بخش‌ها فقط در همین مرورگر می‌مانند. پرداخت واقعی انجام نمی‌شود و دستیار، هوش مصنوعی واقعی نیست.</footer>
   </div>
 </div>
 <nav class="bnav" id="bnav" aria-label="ناوبری"></nav>
@@ -475,7 +475,7 @@ function renderTop(){
  const cnt=getAlerts(true).length;
  $('#top').innerHTML=`<span class="top-logo">${logoH(38)}</span>
  <div class="top-greet"><b>سلام، خوش آمدید</b><span>${esc(S.set.store)} · ${pf(T0,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span></div>
- <span class="sp"></span><span class="demo">نسخهٔ نمایشی</span>
+ <span class="sp"></span><span class="demo">نسخهٔ آزمایشی</span>
  <div id="bellwrap"><button class="ib bell" data-act="bell" aria-label="اعلان‌ها" aria-expanded="false">${ic('bell',22)}${cnt?`<span class="dot">${fa(cnt)}</span>`:''}</button></div>
  <button class="acct" data-act="goAccount" aria-label="${SB.user?'حساب کاربری':'ورود'}">${ic('user',18)}<span>${SB.user?(SB.role==='admin'?'مدیر':'حساب من'):'ورود'}</span></button>`;
 }
@@ -633,7 +633,7 @@ ROUTES.prefs=function(){
   <div class="setrow"><div>واحد پول<small>قیمت‌ها در همهٔ صفحه‌ها تبدیل می‌شوند</small></div><div class="seg"><button data-act="cur" data-v="toman" aria-pressed="${s.cur==='toman'}">تومان</button><button data-act="cur" data-v="rial" aria-pressed="${s.cur==='rial'}">ریال</button></div></div>
   <div class="setrow"><div>پوسته<small>روشن، تیره یا مطابق دستگاه</small></div><div class="seg"><button data-act="theme" data-v="auto" aria-pressed="${s.theme==='auto'}">خودکار</button><button data-act="theme" data-v="light" aria-pressed="${s.theme==='light'}">روشن</button><button data-act="theme" data-v="dark" aria-pressed="${s.theme==='dark'}">تیره</button></div></div>
   <div class="setrow"><div>زبان<small>نسخهٔ انگلیسی هنوز آماده نیست</small></div><div class="seg"><button aria-pressed="true">فارسی</button><button disabled aria-pressed="false">English · به‌زودی</button></div></div></section>
- <section class="card"><div class="ch"><h2>دربارهٔ استورمیت</h2><span class="pill gray">نسخهٔ نمایشی ۰٫۱</span></div>
+ <section class="card"><div class="ch"><h2>دربارهٔ استورمیت</h2><span class="pill gray">نسخهٔ آزمایشی ۰٫۱</span></div>
   <p>استورمیت دستیار هوشمند مدیریت فروشگاه برای خواربارفروشان تازه‌کار است: مقایسهٔ برندها، محاسبهٔ سود و یادآوری مهلت مرجوعی.</p><p class="hint" style="margin:6px 0 14px">تجربه‌ای که هنوز در مدیریت فروشگاه به دست نیاورده‌اید. · Experience Your Store Doesn't Have Yet.</p>
   <div class="logos"><div class="lg light">${logoH(48)}</div><div class="lg dark">${logoH(48)}</div><div class="lg app"><div>${logoMark(72)}${logoMark(44)}${logoMark(28)}</div>آیکن برنامه</div></div>
   <div class="note">${ic('alert',18)}<span>دستیار فقط با قوانین ساده و داده‌های نمونه پاسخ می‌دهد و به هوش مصنوعی واقعی وصل نیست. اسکن بارکد هم شبیه‌سازی است.</span></div>
@@ -731,7 +731,7 @@ function reply(raw){
   const L=LINES.find(l=>l.id===id),sel=S.adv.sel[id]||Object.keys(L.o),rows=sel.map(b=>{const o=offer(id,b);return {b,p:o.sell-o.buy,m:mg(o.buy,o.sell)};}),mx=Math.max(...rows.map(r=>r.p)),w=rows.filter(r=>r.p===mx);
   return `بر اساس قیمت‌های آزمایشی ثبت‌شده، ${L.short} ${w.map(r=>BR[r.b][0]).join(' و ')} بیشترین سود ناخالص هر واحد را دارد (${money(mx)}؛ حاشیهٔ ${pct(w[0].m)}).\nاین پاسخ فقط از اعداد وارد‌شده محاسبه شده و آمار واقعی بازار نیست.`;}
  if(has('کمک','چهکار','قابلیت'))return 'می‌توانم دربارهٔ مهلت‌های مرجوعی، سود برندها، موجودی کم، تاریخ انقضا و تعداد محصولات پاسخ بدهم.';
- return 'این پرسش در نسخهٔ نمایشی پشتیبانی نمی‌شود. بپرسید: کدوم محصول نیاز به پیگیری داره؟ یا کدوم برند سود بیشتری داره؟';
+ return 'این پرسش در نسخهٔ آزمایشی پشتیبانی نمی‌شود. بپرسید: کدوم محصول نیاز به پیگیری داره؟ یا کدوم برند سود بیشتری داره؟';
 }
 const CHIPS=['کدوم محصول نیاز به پیگیری داره؟','کدوم برند سود بیشتری داره؟','کدوم کالاها کم‌موجودن؟','چه کالاهایی به انقضا نزدیکن؟'];
 function addMsg(t,who){const l=$('#asst-log');const m=document.createElement('div');m.className='msg '+who;m.textContent=t;l.appendChild(m);l.scrollTop=l.scrollHeight;}
