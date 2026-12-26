@@ -336,12 +336,12 @@ a.btn{text-decoration:none}
   <aside class="side" id="side">
     <div id="side-logo"></div>
     <nav class="nav" id="nav" aria-label="منوی اصلی"></nav>
-    <div class="side-foot"><b></b>همهٔ قیمت‌ها، تعدادها و آمارها نمونه و آزمایشی هستند.</div>
+    <div class="side-foot"><b>نسخهٔ نمایشی</b>قیمت‌ها و موجودی اولیه نمونه‌اند. فروش‌ها فقط در همین مرورگر ذخیره می‌شوند.</div>
   </aside>
   <div class="content">
     <header class="top" id="top"></header>
     <main class="main" id="screen" tabindex="-1"></main>
-    <footer class="foot">StoreMate ·  داده‌ها آزمایشی هستند. ورود، کاتالوگ عمده‌فروشی و درخواست‌های خرید در پایگاه داده ثبت می‌شوند؛ بقیهٔ بخش‌ها فقط در همین مرورگر می‌مانند. پرداخت واقعی انجام نمی‌شود و دستیار، هوش مصنوعی واقعی نیست.</footer>
+    <footer class="foot">StoreMate · استورمیت — نسخهٔ نمایشی. داده‌ها آزمایشی هستند. ورود، کاتالوگ عمده‌فروشی و درخواست‌های خرید در پایگاه داده ثبت می‌شوند؛ بقیهٔ بخش‌ها فقط در همین مرورگر می‌مانند. پرداخت واقعی انجام نمی‌شود و دستیار، هوش مصنوعی واقعی نیست.</footer>
   </div>
 </div>
 <nav class="bnav" id="bnav" aria-label="ناوبری" hidden></nav>
@@ -487,7 +487,7 @@ function barChart(vals,labels,tips,partial){
  vals.forEach((v,i)=>{const sx=x1-(i+1)*sw,x=sx+(sw-bw)/2,h=v/max*(base-pt),y=base-h,r=Math.min(5,h/2),last=partial&&i===n-1;
   o+=`<g class="col"><rect x="${sx}" y="0" width="${sw}" height="${H}" fill="transparent" data-tip="${esc(tips[i])}"/><path class="bar" d="M${x} ${base}V${y+r}Q${x} ${y} ${x+r} ${y}H${x+bw-r}Q${x+bw} ${y} ${x+bw} ${y+r}V${base}Z" fill="var(--brand)" fill-opacity="${last?.5:1}"/></g><text x="${sx+sw/2}" y="${H-10}" text-anchor="middle">${labels[i]}</text>`;
   if(i===mi||last)o+=`<text class="lv" x="${sx+sw/2}" y="${y-6}" text-anchor="middle">${fa(Math.round(v*cf()))}</text>`;});
- return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="نمودار ستونی فروش ماهانه (نمونه)">${o}</svg>`;
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="نمودار ستونی فروش ماهانه">${o}</svg>`;
 }
 function areaChart(vals,labels,tips){
  const W=480,H=220,pl=14,pr=40,pt=18,pb=30,{max}=nice(Math.max(...vals)*1.1),base=H-pb,x1=W-pr,n=vals.length,st=(x1-pl)/(n-1);
@@ -497,10 +497,10 @@ function areaChart(vals,labels,tips){
  o+=`<path d="${d} L${pts[n-1].x.toFixed(1)} ${base} L${pts[0].x.toFixed(1)} ${base}Z" fill="var(--brand)" fill-opacity=".14"/><path d="${d}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
  pts.forEach((p,i)=>{o+=`<g class="col"><rect x="${p.x-st/2}" y="0" width="${st}" height="${H}" fill="transparent" data-tip="${esc(tips[i])}"/><line class="xh" x1="${p.x}" x2="${p.x}" y1="${pt}" y2="${base}" stroke="var(--muted)" stroke-dasharray="3 3"/><circle class="hv" cx="${p.x}" cy="${p.y}" r="5" fill="var(--brand)" stroke="var(--card)" stroke-width="2"/></g><text x="${p.x}" y="${H-10}" text-anchor="middle">${labels[i]}</text>`;});
  const e=pts[n-1];o+=`<circle cx="${e.x}" cy="${e.y}" r="5.5" fill="var(--brand)" stroke="var(--card)" stroke-width="2.5"/>`;
- return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="نمودار فروش هفت روز گذشته (نمونه)">${o}</svg>`;
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="نمودار فروش هفت روز گذشته">${o}</svg>`;
 }
 /* ---------- shell ---------- */
-const NAV=[{r:'home',f:'داشبورد',s:'خانه',i:'home'},{r:'brands',f:'مشاور هوشمند برند',s:'برندها',i:'scale'},{r:'returns',f:'یادآور مرجوعی',s:'مرجوعی',i:'undo'},{r:'inventory',f:'مدیریت محصولات',s:'محصولات',i:'box'},{r:'catalog',f:'کاتالوگ عمده‌فروشی',s:'کاتالوگ',i:'store'},{r:'cart',f:'سبد خرید',s:'سبد',i:'cart'},{r:'reports',f:'گزارش‌ها',s:'گزارش',i:'chart'},{r:'prefs',f:'تنظیمات',s:'تنظیمات',i:'sliders'}];
+const NAV=[{r:'home',f:'داشبورد',s:'خانه',i:'home'},{r:'brands',f:'مشاور هوشمند برند',s:'برندها',i:'scale'},{r:'returns',f:'یادآور مرجوعی',s:'مرجوعی',i:'undo'},{r:'inventory',f:'مدیریت محصولات',s:'محصولات',i:'box'},{r:'catalog',f:'کاتالوگ عمده‌فروشی',s:'کاتالوگ',i:'store'},{r:'cart',f:'سبد خرید',s:'سبد',i:'cart'},{r:'sales',f:'فروش روزانه',s:'فروش',i:'coins'},{r:'reports',f:'گزارش‌ها',s:'گزارش',i:'chart'},{r:'prefs',f:'تنظیمات',s:'تنظیمات',i:'sliders'}];
 const ROUTES={};
 const curRoute=()=>{const h=location.hash.replace('#','');const r=h.split('/')[0];return ROUTES[r]?r:'home';};
 function nav(r){if(location.hash==='#'+r)renderScreen();else location.hash=r;}
@@ -517,7 +517,7 @@ function renderTop(){
  const cnt=getAlerts(true).length;
  $('#top').innerHTML=`<span class="top-logo">${logoH(38)}</span>
  <div class="top-greet"><b>سلام، خوش آمدید</b><span>${esc(S.set.store)} · ${pf(T0,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span></div>
- <span class="sp"></span><span class="demo">نسخهٔ اولیه</span>
+ <span class="sp"></span><span class="demo">نسخهٔ نمایشی</span>
  <div id="bellwrap"><button class="ib bell" data-act="bell" aria-label="اعلان‌ها" aria-expanded="false">${ic('bell',22)}${cnt?`<span class="dot">${fa(cnt)}</span>`:''}</button></div>
  <button class="acct" data-act="goAccount" aria-label="${SB.user?'حساب کاربری':'ورود'}">${ic('user',18)}<span>${SB.user?(SB.role==='admin'?'مدیر':'حساب من'):'ورود'}</span></button>`;
 }
@@ -534,10 +534,6 @@ ROUTES.home=function(){
  const al=getAlerts(false),fu=followUps(),pend=pending();
  const cnt={red:0,orange:0,green:0};pend.forEach(p=>cnt[prio(daysTo(p.ret))]++);
  const tasks=[['t1','بررسی شیرهای نزدیک به مهلت مرجوعی','returns'],['t2','بررسی موجودی نوشیدنی‌ها','inv:نوشیدنی'],['t3','بررسی عملکرد محصولات کم‌فروش','reports']];
- const wd=[],wv=[4.1,3.6,4.8,5.2,4.4,6.1,5.0],wt=[];
- for(let i=6;i>=0;i--){const d=new Date(T0);d.setDate(d.getDate()-i);wd.push(pf(d,{weekday:'long'}));}
- const labels=wd,vals=wv;
- const tips=labels.map((l,i)=>`${l}: ${fdec(vals[i]*cf(),1)} میلیون ${unit()}`);
  const maxc=Math.max(1,cnt.red,cnt.orange,cnt.green);
  return `<div class="stack">
  <section class="hero"><div><h1>سلام، خوش آمدید</h1><p>${fu?`امروز ${fa(fu)} کالا نیاز به پیگیری دارد. از مهلت‌های مرجوعی شروع کنید تا چیزی از دست نرود.`:'امروز مورد فوری ندارید. موجودی و مهلت‌ها زیر نظر استورمیت است.'}</p><div class="row"><button class="btn w" data-act="go" data-r="returns">مهلت‌های مرجوعی ${ic('chev',18)}</button><button class="btn g" data-act="asstOpen">${ic('spark',18)} پرسش از دستیار</button></div></div>${shelfArt()}</section>
@@ -547,6 +543,7 @@ ROUTES.home=function(){
   <button class="kpi" data-act="go" data-r="returns"><span class="kchip r">${ic('undo')}</span><span class="kl">مهلت‌های مرجوعی نزدیک</span><span class="kv">${fa(near().length)}</span></button>
   <button class="kpi" data-act="go" data-r="reports"><span class="kchip g">${ic('coins')}</span><span class="kl">سود ناخالص تخمینی</span><span class="kv">${num(totalProfit()*cf())}<small>${unit()}</small></span></button>
  </section>
+ ${salesSummary()}
  <section class="qa" aria-label="دسترسی سریع">
   <button data-act="addProd"><span class="kchip">${ic('plus')}</span>افزودن محصول</button>
   <button data-act="go" data-r="brands"><span class="kchip">${ic('scale')}</span>مقایسه برندها</button>
@@ -560,7 +557,7 @@ ROUTES.home=function(){
    ${tasks.map(t=>`<div class="task ${S.tasks[t[0]]?'done':''}"><button class="tick" data-act="task" data-k="${t[0]}" aria-pressed="${!!S.tasks[t[0]]}" aria-label="انجام شد">${S.tasks[t[0]]?ic('check',16,3):''}</button><span class="tt">${t[1]}</span><button class="link" data-act="taskGo" data-to="${t[2]}">برو</button></div>`).join('')}</section>
  </div>
  <div class="g2">
-  <section class="card"><div class="ch"><h2>فروش هفت روز گذشته</h2><span class="demo">نمونه · میلیون ${unit()}</span></div>${areaChart(vals,labels,tips)}</section>
+  <section class="card"><div class="ch"><h2>فروش هفت روز گذشته</h2><span class="hint">هزار ${unit()}</span></div>${salesDailyChart()}</section>
   <section class="card"><div class="ch"><h2>وضعیت مهلت‌های مرجوعی</h2></div>
    ${['red','orange','green'].map(k=>`<div class="prow"><span>${pill(k,PR[k].l,PR[k].i)}</span><span class="pbar"><i style="width:${cnt[k]/maxc*100}%;background:${k==='red'?'var(--bad)':k==='orange'?'var(--warn)':'var(--ok)'}"></i></span><b>${fa(cnt[k])}</b></div>`).join('')}
    <button class="btn ghost sm" style="margin-top:10px" data-act="go" data-r="returns">مشاهدهٔ همه</button></section>
@@ -654,15 +651,12 @@ function refreshInv(){const b=$('#inv-body');if(b)b.innerHTML=invRows();}
 ROUTES.reports=function(){
  const tot=totalProfit(),rev=S.products.reduce((a,p)=>a+p.sell*p.qty,0),avg=rev?tot/rev*100:0;
  const top=S.products.slice().sort((a,b)=>ppu(b)-ppu(a)).slice(0,6),tm=ppu(top[0]||{sell:0,buy:0})||1;
- const pp=persianParts(),mv=[96,104,99,118,126],labels=[],vals=[],tips=[];
- for(let k=5;k>=0;k--){labels.push(MONTHS[((pp.m-1-k)%12+12)%12]);}
- const part=Math.round(136*pp.d/30*10)/10;vals.push(...mv,part);
- const lab=labels,vv=vals;
- vv.forEach((v,i)=>tips.push(`${lab[i]}${i===vv.length-1?' (تا امروز)':''}: ${fdec(v*cf(),1)} میلیون ${unit()}`));
  const ls=lowStock(),ex=expiring(14);
- return `<div class="stack"><div class="ph"><div><h1>گزارش‌ها</h1><p>خلاصه‌ای ساده از وضعیت فروشگاه.</p></div><span class="demo">همهٔ داده‌ها نمونه است</span></div>
+ return `<div class="stack"><div class="ph"><div><h1>گزارش‌ها</h1><p>خلاصه‌ای ساده از وضعیت فروشگاه.</p></div><span class="demo">موجودی اولیه نمونه است</span></div>
+ ${salesSummary()}
  <section class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div class="kpi"><span class="kchip g">${ic('coins')}</span><span class="kl">سود ناخالص تخمینی کل</span><span class="kv">${num(tot*cf())}<small>${unit()}</small></span></div><div class="kpi"><span class="kchip">${ic('chart')}</span><span class="kl">میانگین حاشیه سود</span><span class="kv">${pct(avg)}</span></div><div class="kpi"><span class="kchip o">${ic('alert')}</span><span class="kl">کالاهای کم‌موجودی</span><span class="kv">${fa(ls.length)}</span></div></section>
- <section class="card"><div class="ch"><h2>فروش ماهانه</h2><span class="demo">نمونه · میلیون ${unit()}</span></div>${barChart(vv,lab,tips,true)}<p class="hint">ستون روشن‌تر، ماه جاری است که هنوز تمام نشده.</p></section>
+ <div class="g2"><section class="card"><div class="ch"><h2>فروش روزانه (۷ روز)</h2><span class="hint">هزار ${unit()}</span></div>${salesDailyChart()}</section><section class="card"><div class="ch"><h2>فروش ماهانه</h2><span class="hint">هزار ${unit()}</span></div>${salesMonthlyChart()}</section></div>
+ <section class="card"><div class="ch"><h2>پرفروش‌ترین کالاها</h2></div>${salesBest()}</section>
  <div class="g2"><section class="card"><div class="ch"><h2>بیشترین سود به ازای هر واحد</h2></div>${top.map(p=>`<div class="rbar"><span>${esc(p.name)} <span class="hint">· ${esc(p.brand)}</span></span><b>${money(ppu(p))}</b><span class="pbar"><i style="width:${ppu(p)/tm*100}%;background:var(--brand)"></i></span></div>`).join('')}</section>
  <div class="stack"><section class="card"><div class="ch"><h2>موجودی کم</h2></div>${ls.map(p=>`<div class="rbar"><span>${esc(p.name)} <span class="hint">· ${esc(p.brand)}</span></span>${pill('orange',fa(p.qty)+' عدد')}</div>`).join('')||'<div class="hint">مورد کم‌موجودی نیست.</div>'}</section>
  <section class="card"><div class="ch"><h2>نزدیک به انقضا (۱۴ روز)</h2></div>${ex.map(p=>{const d=daysTo(p.exp);return `<div class="rbar"><span>${esc(p.name)} <span class="hint">· ${esc(p.brand)}</span></span>${pill(d<=2?'red':'orange',daysText(d))}</div>`;}).join('')||'<div class="hint">موردی نیست.</div>'}</section></div></div></div>`;
@@ -680,7 +674,7 @@ ROUTES.prefs=function(){
   <div class="setrow"><div>واحد پول<small>قیمت‌ها در همهٔ صفحه‌ها تبدیل می‌شوند</small></div><div class="seg"><button data-act="cur" data-v="toman" aria-pressed="${s.cur==='toman'}">تومان</button><button data-act="cur" data-v="rial" aria-pressed="${s.cur==='rial'}">ریال</button></div></div>
   <div class="setrow"><div>پوسته<small>روشن، تیره یا مطابق دستگاه</small></div><div class="seg"><button data-act="theme" data-v="auto" aria-pressed="${s.theme==='auto'}">خودکار</button><button data-act="theme" data-v="light" aria-pressed="${s.theme==='light'}">روشن</button><button data-act="theme" data-v="dark" aria-pressed="${s.theme==='dark'}">تیره</button></div></div>
   <div class="setrow"><div>زبان<small>نسخهٔ انگلیسی هنوز آماده نیست</small></div><div class="seg"><button aria-pressed="true">فارسی</button><button disabled aria-pressed="false">English · به‌زودی</button></div></div></section>
- <section class="card"><div class="ch"><h2>دربارهٔ استورمیت</h2><span class="pill gray">نسخهٔ اولیه ۰٫۱</span></div>
+ <section class="card"><div class="ch"><h2>دربارهٔ استورمیت</h2><span class="pill gray">نسخهٔ نمایشی ۰٫۱</span></div>
   <p>استورمیت دستیار هوشمند مدیریت فروشگاه برای خواربارفروشان تازه‌کار است: مقایسهٔ برندها، محاسبهٔ سود و یادآوری مهلت مرجوعی.</p><p class="hint" style="margin:6px 0 14px">تجربه‌ای که هنوز در مدیریت فروشگاه به دست نیاورده‌اید. · Experience Your Store Doesn't Have Yet.</p>
   <div class="logos"><div class="lg light">${logoH(48)}</div><div class="lg dark">${logoH(48)}</div><div class="lg app"><div>${logoMark(72)}${logoMark(44)}${logoMark(28)}</div>آیکن برنامه</div></div>
   <div class="note">${ic('alert',18)}<span>دستیار فقط با قوانین ساده و داده‌های نمونه پاسخ می‌دهد و به هوش مصنوعی واقعی وصل نیست. اسکن بارکد هم شبیه‌سازی است.</span></div>
@@ -778,7 +772,7 @@ function reply(raw){
   const L=LINES.find(l=>l.id===id),sel=S.adv.sel[id]||Object.keys(L.o),rows=sel.map(b=>{const o=offer(id,b);return {b,p:o.sell-o.buy,m:mg(o.buy,o.sell)};}),mx=Math.max(...rows.map(r=>r.p)),w=rows.filter(r=>r.p===mx);
   return `بر اساس قیمت‌های آزمایشی ثبت‌شده، ${L.short} ${w.map(r=>BR[r.b][0]).join(' و ')} بیشترین سود ناخالص هر واحد را دارد (${money(mx)}؛ حاشیهٔ ${pct(w[0].m)}).\nاین پاسخ فقط از اعداد وارد‌شده محاسبه شده و آمار واقعی بازار نیست.`;}
  if(has('کمک','چهکار','قابلیت'))return 'می‌توانم دربارهٔ مهلت‌های مرجوعی، سود برندها، موجودی کم، تاریخ انقضا و تعداد محصولات پاسخ بدهم.';
- return 'این پرسش در نسخهٔ اولیه پشتیبانی نمی‌شود. بپرسید: کدوم محصول نیاز به پیگیری داره؟ یا کدوم برند سود بیشتری داره؟';
+ return 'این پرسش در نسخهٔ نمایشی پشتیبانی نمی‌شود. بپرسید: کدوم محصول نیاز به پیگیری داره؟ یا کدوم برند سود بیشتری داره؟';
 }
 const CHIPS=['کدوم محصول نیاز به پیگیری داره؟','کدوم برند سود بیشتری داره؟','کدوم کالاها کم‌موجودن؟','چه کالاهایی به انقضا نزدیکن؟'];
 function addMsg(t,who){const l=$('#asst-log');const m=document.createElement('div');m.className='msg '+who;m.textContent=t;l.appendChild(m);l.scrollTop=l.scrollHeight;}
@@ -1149,10 +1143,10 @@ document.addEventListener('input',e=>{if(e.target.dataset.co){ui.co[e.target.dat
 const L_NAV=[['top','خانه'],['features','امکانات'],['how','نحوه کار'],['about','درباره StoreMate']];
 const lbtns=()=>L_NAV.map(([k,l])=>`<button data-act="lgo" data-v="${k}">${l}</button>`).join('');
 const L_FEAT=[['store','تأمین و سفارش عمده','کاتالوگ تأمین‌کننده، سبد خرید و ثبت درخواست عمده؛ بدون پرداخت آنلاین.'],
- ['box','مدیریت موجودی','ثبت قیمت، تعداد و تاریخ انقضا. نسخهٔ اولیه: داده‌ها در همین مرورگر می‌مانند.'],
+ ['box','مدیریت موجودی','ثبت قیمت، تعداد و تاریخ انقضا. نسخهٔ نمایشی: داده‌ها در همین مرورگر می‌مانند.'],
  ['scale','مشاور برند','مقایسهٔ سود و شرایط مرجوعی با اعداد نمونه‌ای که خودتان ویرایش می‌کنید.'],
- ['undo','مدیریت مرجوعی','یادآوری مهلت مرجوعی در نسخهٔ اولیه، ذخیره‌شده در همین مرورگر.'],
- ['chart','گزارش‌ها و تحلیل‌ها','نمودارهای نمایشی فروش، سود تخمینی و کالاهای کم‌موجودی.'],
+ ['undo','مدیریت مرجوعی','یادآوری مهلت مرجوعی در نسخهٔ نمایشی، ذخیره‌شده در همین مرورگر.'],
+ ['chart','گزارش‌ها و تحلیل‌ها','گزارش فروش ثبت‌شده در همین مرورگر، سود و کالاهای کم‌موجودی.'],
  ['shield','مدیریت سفارش‌ها','مدیر درخواست‌ها را جستجو و وضعیت آن‌ها را به‌روز می‌کند.']];
 const L_PROD=[['شیر کم‌چرب یک لیتری','دشت نمونه','لبنیات'],['آب‌معدنی ۱٫۵ لیتری','چشمه نمونه','نوشیدنی'],['بیسکویت ساده','خوشه نمونه','تنقلات'],['رب گوجه‌فرنگی ۸۰۰ گرمی','باغچه نمونه','کنسرو و کمپوت']];
 const bars=a=>`<div class="bars" aria-hidden="true">${a.map(h=>`<i style="height:${h}%"></i>`).join('')}</div>`;
@@ -1166,8 +1160,8 @@ const landing=()=>`${lhead()}<main>
 <section class="lsec"><h2>نمونهٔ کالاها</h2><p class="sub">کالاها و برندها فرضی‌اند؛ قیمت و موجودی پس از ورود نمایش داده می‌شود.</p><div class="lgrid four">${L_PROD.map(([n,b,c])=>`<article class="card feat"><div class="pimg ${catStyle(c)}" style="width:100%">${catArt(c)}</div><h3>${n}</h3><p>${b}، ${c}</p><span class="pill gray">قیمت پس از ورود</span></article>`).join('')}</div></section>
 <section class="lsec"><h2>پیش‌نمایش داشبورد</h2><p class="sub"><span class="demo">تصویر نمایشی، نه دادهٔ واقعی</span></p><div class="lgrid four">${[['box','مدیریت کالاها',[40,70,55,85,65]],['cart','سفارش‌های خرید',[30,45,40,60,75]],['alert','وضعیت موجودی',[90,60,75,35,50]],['chart','گزارش‌های مدیریتی',[45,55,65,70,85]]].map(([i,t,v])=>`<article class="card feat"><span class="kchip">${ic(i)}</span><h3>${t}</h3><div style="width:100%">${bars(v)}</div></article>`).join('')}</div></section>
 <section class="lcta"><h2>مدیریت فروشگاهت را یکپارچه‌تر کن</h2><p>برای استفاده از امکانات StoreMate وارد حساب کاربری خود شو.</p><a class="btn primary" href="#login">ورود / ثبت‌نام</a></section></div></main>
-<footer class="lfoot" id="l-about"><div class="wrap"><div class="row">${logoH(34)}<div>${lbtns()}</div></div><p style="margin-top:12px">استورمیت ابزاری برای کمک به خواربارفروشان تازه‌کار در تأمین کالا و مدیریت فروشگاه است.</p><p>این یک پروژهٔ دانشگاهی است: کالاها و داده‌ها آزمایشی‌اند، پرداختی انجام نمی‌شود و تحویل از سوی تأمین‌کننده تضمین نمی‌شود.</p></div></footer>`;
-const authPage=signup=>`${lhead()}<main class="wrap"><div class="authbox">${signup?'<p class="note gold">در این نسخه ثبت‌نام عمومی غیرفعال است. با حساب آزمایشی‌ای که مدیر ساخته وارد شوید.</p>':''}<section class="card"><div id="sb-auth"></div></section><p style="text-align:center;margin-top:12px"><a class="link" href="#home">بازگشت به صفحهٔ اصلی</a></p></div></main>`;
+<footer class="lfoot" id="l-about"><div class="wrap"><div class="row">${logoH(34)}<div>${lbtns()}</div></div><p style="margin-top:12px">استورمیت ابزاری برای کمک به خواربارفروشان تازه‌کار در تأمین کالا و مدیریت فروشگاه است.</p><p>این یک پروژهٔ دانشگاهی و نسخهٔ نمایشی است: کالاها و داده‌ها آزمایشی‌اند، پرداختی انجام نمی‌شود و تحویل از سوی تأمین‌کننده تضمین نمی‌شود.</p></div></footer>`;
+const authPage=signup=>`${lhead()}<main class="wrap"><div class="authbox">${signup?'<p class="note gold">در نسخهٔ نمایشی ثبت‌نام عمومی غیرفعال است. با حساب آزمایشی‌ای که مدیر ساخته وارد شوید.</p>':''}<section class="card"><div id="sb-auth"></div></section><p style="text-align:center;margin-top:12px"><a class="link" href="#home">بازگشت به صفحهٔ اصلی</a></p></div></main>`;
 function renderPublic(){
  const el=$('#public');if(SB.user)return;
  const h=location.hash.slice(1).split('/')[0];
@@ -1183,6 +1177,184 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  else if(a==='lgo'){const go=()=>{const x=$('#l-'+t.dataset.v);if(x)x.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});};
   $('#lhead').classList.remove('open');if($('#l-features'))go();else{location.hash='home';setTimeout(go,60);}}
 });
+
+/* ---------- daily sales: browser only, changes S.products and nothing else ---------- */
+const SKEY='storemate.sales.v1',MAXV=1e12;
+// Returns null when stored data cannot be read, so it is never overwritten.
+function salesRead(){try{const r=localStorage.getItem(SKEY);if(!r)return {v:1,invoices:[]};const o=JSON.parse(r);return o&&o.v===1&&Array.isArray(o.invoices)?o:null;}catch(e){return null;}}
+function salesWrite(o){try{localStorage.setItem(SKEY,JSON.stringify(o));return true;}catch(e){return false;}}
+function invWrite(o){try{localStorage.setItem(KEY,JSON.stringify(o));return true;}catch(e){return false;}}
+// Latest saved inventory, in case another tab changed it.
+function invRefresh(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.products&&o.adv&&o.set)S=o;}catch(e){}}
+// S.saleOps[id] is written in the same write as the stock change, so it tells whether stock was deducted.
+function salesRecover(){
+ const d=salesRead();if(!d)return;let changed=false;
+ d.invoices=d.invoices.filter(v=>{
+  if(!v.state)return true;changed=true;const applied=!!(S.saleOps&&S.saleOps[v.id]);
+  if(applied){delete v.state;return true;}   // sale or interrupted delete: stock is still deducted
+  return false;                             // never deducted, or already restored
+ });
+ if(changed)salesWrite(d);
+}
+const invoices=()=>((salesRead()||{}).invoices||[]).filter(v=>!v.state);
+const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
+function totals(v){const rev=sum(v.lines,l=>l.qty*l.price),cogs=sum(v.lines,l=>l.qty*l.cost),exp=sum(v.expenses,e=>e.amount);return {rev,cogs,gross:rev-cogs,exp,net:rev-cogs-exp,qty:sum(v.lines,l=>l.qty)};}
+function allTotals(list){const t={rev:0,cogs:0,gross:0,exp:0,net:0,qty:0};list.forEach(v=>{const x=totals(v);for(const k in t)t[k]+=x[k];});return t;}
+const jkey=date=>{try{const p=new Intl.DateTimeFormat('en-US-u-nu-latn-ca-persian',{year:'numeric',month:'numeric'}).formatToParts(parseISO(date));return parseInt(p.find(x=>x.type==='year').value,10)+'-'+parseInt(p.find(x=>x.type==='month').value,10);}catch(e){return date.slice(0,7);}};
+const today=()=>iso(new Date());
+
+/* --- summaries used by the dashboard and reports --- */
+function salesSummary(){
+ const l=invoices(),head='<section class="card"><div class="ch"><h2>خلاصهٔ فروش ثبت‌شده</h2><a class="link" href="#sales">فروش روزانه</a></div>';
+ if(!l.length)return head+'<div class="empty"><b>هنوز فروشی ثبت نشده است</b>بعد از ثبت اولین فاکتور، آمار واقعی اینجا دیده می‌شود.</div></section>';
+ const t=today(),m=jkey(t),all=allTotals(l),k=(n,v)=>`<div class="kpi"><span class="kl">${n}</span><span class="kv">${v}</span></div>`;
+ return head+`<div class="admstats">${k('درآمد امروز',money(allTotals(l.filter(v=>v.date===t)).rev))}${k('درآمد این ماه',money(allTotals(l.filter(v=>jkey(v.date)===m)).rev))}${k('سود ناخالص (کل)',money(all.gross))}${k('سود خالص (کل)',money(all.net))}${k('تعداد فاکتور',fa(l.length))}${k('تعداد کالای فروخته‌شده',fa(all.qty))}</div></section>`;
+}
+function salesDailyChart(){
+ const l=invoices(),days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(iso(d));}
+ const vals=days.map(d=>allTotals(l.filter(v=>v.date===d)).rev/1000);
+ if(!vals.some(v=>v>0))return '<div class="empty"><b>در هفت روز گذشته فروشی ثبت نشده است</b></div>';
+ const labels=days.map(d=>pf(parseISO(d),{weekday:'long'}));
+ return areaChart(vals,labels,days.map((d,i)=>`${pdShort(d)}: ${money(vals[i]*1000)}`));
+}
+function salesMonthlyChart(){
+ const l=invoices(),keys=[],names=[],d=new Date();
+ while(keys.length<6){const k=jkey(iso(d));if(!keys.includes(k)){keys.unshift(k);names.unshift(MONTHS[+k.split('-')[1]-1]||k);}d.setDate(d.getDate()-7);}
+ const vals=keys.map(k=>allTotals(l.filter(v=>jkey(v.date)===k)).rev/1000);
+ if(!vals.some(v=>v>0))return '<div class="empty"><b>در شش ماه گذشته فروشی ثبت نشده است</b></div>';
+ return barChart(vals,names,vals.map((v,i)=>`${names[i]}: ${money(v*1000)}`),true)+'<p class="hint">ستون روشن‌تر، ماه جاری است.</p>';
+}
+function salesBest(){
+ const m=new Map();invoices().forEach(v=>v.lines.forEach(l=>{const x=m.get(l.pid)||{name:l.name,qty:0,rev:0};x.qty+=l.qty;x.rev+=l.qty*l.price;x.name=l.name;m.set(l.pid,x);}));
+ const top=[...m.values()].sort((a,b)=>b.qty-a.qty).slice(0,5);
+ return top.length?top.map(x=>`<div class="rbar"><span>${esc(x.name)}</span><b>${fa(x.qty)} عدد · ${money(x.rev)}</b><span class="pbar"><i style="width:${x.qty/top[0].qty*100}%;background:var(--brand)"></i></span></div>`).join(''):'<div class="empty"><b>هنوز فروشی ثبت نشده است</b></div>';
+}
+
+/* --- draft invoice --- */
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const newDraft=()=>({id:newId('inv'),date:today(),pid:'',qty:'',price:'',lines:[],expenses:[],xTitle:'',xAmount:'',xDesc:''});
+let DR=newDraft(),saleLock=false;const SF={from:'',to:''};
+// Strict: digits only (Persian or Latin, separators allowed). "-5" and "1.5" are rejected.
+const strictNum=v=>{const t=toLatin(v).replace(/[٬,\s]/g,'');return /^\d{1,13}$/.test(t)?Number(t):NaN;};
+const toToman=v=>{const n=strictNum(v),t=n/cf();return Number.isInteger(t)&&t>0&&t<=MAXV?t:NaN;};
+const product=id=>S.products.find(p=>p.id===id);
+const inDraft=id=>sum(DR.lines.filter(l=>l.pid===id),l=>l.qty);
+const serr=(id,m)=>{const e=$(id);if(e)e.textContent=m;};
+function addLine(){
+ const p=product(DR.pid),qty=strictNum(DR.qty),price=toToman(DR.price);
+ if(!p)return serr('#sl-err','یک محصول انتخاب کنید.');
+ if(!(Number.isInteger(qty)&&qty>0))return serr('#sl-err','تعداد باید عدد صحیح بزرگ‌تر از صفر باشد.');
+ if(!(price>0))return serr('#sl-err','قیمت فروش باید عدد بزرگ‌تر از صفر باشد.');
+ if(inDraft(p.id)+qty>p.qty)return serr('#sl-err','موجودی کافی نیست. موجودی: '+fa(p.qty)+'، در این فاکتور: '+fa(inDraft(p.id)));
+ const same=DR.lines.find(l=>l.pid===p.id&&l.price===price);
+ if(same)same.qty+=qty;else DR.lines.push({pid:p.id,name:p.name+' - '+p.brand,qty,price});
+ DR.pid='';DR.qty='';DR.price='';renderSales();
+}
+function addExpense(){
+ const title=DR.xTitle.trim(),amount=toToman(DR.xAmount);
+ if(!title)return serr('#sx-err','عنوان هزینه را بنویسید.');
+ if(!(amount>0))return serr('#sx-err','مبلغ هزینه باید عدد بزرگ‌تر از صفر باشد.');
+ DR.expenses.push({id:newId('exp'),title:title.slice(0,100),amount,desc:DR.xDesc.trim().slice(0,300)});
+ DR.xTitle=DR.xAmount=DR.xDesc='';renderSales();
+}
+function submitSale(){
+ if(saleLock)return;invRefresh();
+ const fail=m=>serr('#si-err',m);
+ if(!DR.lines.length)return fail('فاکتور خالی است. دست‌کم یک کالا اضافه کنید.');
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(DR.date)||DR.date>today())return fail('تاریخ فروش معتبر نیست (تاریخ آینده پذیرفته نمی‌شود).');
+ if(DR.expenses.length&&DR.expenses.some(e=>!(e.amount>0)))return fail('مبلغ هزینه‌ها معتبر نیست.');
+ if(DR.xTitle.trim()||DR.xAmount.trim())return fail('هزینهٔ نوشته‌شده هنوز اضافه نشده است؛ «افزودن هزینه» را بزنید یا کادرها را خالی کنید.');
+ const need=new Map();DR.lines.forEach(l=>need.set(l.pid,(need.get(l.pid)||0)+l.qty));
+ for(const [pid,q] of need){const p=product(pid);
+  if(!p)return fail('یکی از کالاهای فاکتور از فهرست محصولات حذف شده است؛ آن ردیف را بردارید.');
+  if(q>p.qty)return fail('موجودی «'+p.name+'» کافی نیست (موجودی: '+fa(p.qty)+').');}
+ const d=salesRead();
+ if(!d)return fail('داده‌های فروش ذخیره‌شده خوانا نیست؛ برای جلوگیری از پاک شدن، چیزی ثبت نشد.');
+ if(d.invoices.some(v=>v.id===DR.id))return;
+ const inv={id:DR.id,date:DR.date,createdAt:new Date().toISOString(),state:'pending',
+  lines:DR.lines.map(l=>{const p=product(l.pid);return {pid:l.pid,name:p.name+' - '+p.brand,qty:l.qty,price:l.price,cost:p.buy};}),expenses:DR.expenses};
+ saleLock=true;setTimeout(()=>saleLock=false,500);
+ d.invoices.push(inv);
+ if(!salesWrite(d))return fail('ذخیره‌سازی ناموفق بود (فضای مرورگر). چیزی تغییر نکرد.');
+ const next=JSON.parse(JSON.stringify(S));
+ need.forEach((q,pid)=>{next.products.find(p=>p.id===pid).qty-=q;});
+ (next.saleOps=next.saleOps||{})[inv.id]=true;
+ if(!invWrite(next)){d.invoices.pop();salesWrite(d);return fail('ذخیرهٔ موجودی ناموفق بود. فاکتور ثبت نشد.');}
+ S=next;delete inv.state;salesWrite(d);   // if this last write fails, salesRecover() completes it
+ DR=newDraft();toast('فاکتور ثبت شد و موجودی فروشگاه کم شد.');renderTop();renderSales();
+}
+function askDelete(id){
+ invRefresh();const v=invoices().find(x=>x.id===id);if(!v)return;
+ const applied=!!(S.saleOps&&S.saleOps[id]);
+ const gone=v.lines.filter(l=>!product(l.pid));
+ const note=!applied?' داده‌های محصولات پس از این فروش بازنشانی شده است؛ موجودی تغییری نمی‌کند.':gone.length?' این کالاها دیگر در فهرست نیستند و موجودی‌شان برنمی‌گردد: '+esc(gone.map(l=>l.name).join('، '))+'. موجودی بقیه برمی‌گردد.':' تعداد کالاها به موجودی فروشگاه برمی‌گردد.';
+ confirmDlg({title:'حذف فاکتور',text:'این فاکتور برای همیشه حذف شود؟'+note,ok:'حذف فاکتور',danger:true,run:()=>deleteSale(id)});
+}
+function deleteSale(id){
+ invRefresh();const d=salesRead();const v=d&&d.invoices.find(x=>x.id===id&&!x.state);
+ if(!v)return;   // already deleted: never restore twice
+ v.state='deleting';
+ if(!salesWrite(d))return toast('حذف انجام نشد؛ چیزی تغییر نکرد.');
+ if(S.saleOps&&S.saleOps[id]){
+  const next=JSON.parse(JSON.stringify(S));
+  v.lines.forEach(l=>{const p=next.products.find(x=>x.id===l.pid);if(p)p.qty+=l.qty;});
+  delete next.saleOps[id];
+  if(!invWrite(next)){delete v.state;salesWrite(d);return toast('حذف انجام نشد؛ موجودی تغییری نکرد.');}
+  S=next;
+ }
+ d.invoices=d.invoices.filter(x=>x.id!==id);salesWrite(d);
+ toast('فاکتور حذف شد.');renderTop();renderSales();
+}
+
+/* --- page --- */
+const rowKV=(k,v,strong)=>`<div class="sbkv"><span>${k}</span>${strong?`<b>${v}</b>`:`<span>${v}</span>`}</div>`;
+const totalsBlock=t=>rowKV('درآمد',money(t.rev),1)+rowKV('بهای تمام‌شدهٔ کالا',money(t.cogs))+rowKV('سود ناخالص',money(t.gross))+rowKV('هزینه‌های جانبی',money(t.exp))+rowKV('سود خالص',money(t.net),1);
+function productInfo(){const p=product(DR.pid);return p?`<div class="note gold" style="margin:0"><div>${esc(p.name)} - ${esc(p.brand)}<br>قیمت خرید: ${money(p.buy)} · قیمت فروش: ${money(p.sell)} · موجودی فروشگاه: ${fa(p.qty)}</div></div>`:'';}
+const sfield=(k,label,extra='')=>`<label class="fld"><span>${label}</span><input class="inp" data-sale="${k}" value="${esc(DR[k])}" autocomplete="off" ${extra}></label>`;
+function renderSales(){
+ const el=$('#sales-root');if(!el)return;
+ const list=S.products.slice().sort((a,b)=>a.name.localeCompare(b.name,'fa'));
+ const draftInv={lines:DR.lines.map(l=>({qty:l.qty,price:l.price,cost:(product(l.pid)||{buy:0}).buy})),expenses:DR.expenses};
+ const hist=invoices().filter(v=>(!SF.from||v.date>=SF.from)&&(!SF.to||v.date<=SF.to)).sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt.localeCompare(a.createdAt));
+ el.innerHTML=`<div class="stack">
+ ${salesRead()?'':'<p class="err" role="alert">داده‌های فروش ذخیره‌شده خوانا نیست. برای حفظ آن‌ها ثبت فروش غیرفعال است.</p>'}
+ <section class="card"><div class="ch"><h2>فاکتور فروش جدید</h2></div><div class="stack">
+  <label class="fld" style="max-width:260px"><span>تاریخ فروش</span><input class="inp" type="date" data-sale="date" value="${esc(DR.date)}" max="${today()}"><span class="hint" id="s-dateP">${DR.date?pdFull(DR.date):''}</span></label>
+  <form id="sale-line" class="fgrid" novalidate><label class="fld span2"><span>محصول</span><select class="inp" data-sale="pid"><option value="">انتخاب کنید…</option>${list.map(p=>`<option value="${esc(p.id)}" ${p.id===DR.pid?'selected':''} ${p.qty>0?'':'disabled'}>${esc(p.name)} - ${esc(p.brand)} (موجودی ${fa(p.qty)})</option>`).join('')}</select></label>
+  <div class="span2" id="s-info">${productInfo()}</div>${sfield('qty','تعداد','inputmode="numeric"')}${sfield('price','قیمت فروش واحد ('+unit()+')','inputmode="numeric"')}
+  <div class="span2"><p class="err" id="sl-err" role="alert"></p><button class="btn" type="submit">${ic('plus',18)} افزودن به فاکتور</button></div></form>
+  <div>${DR.lines.map((l,i)=>`<div class="line"><div><b>${esc(l.name)}</b><div class="hint">${fa(l.qty)} × ${money(l.price)}</div></div><b>${money(l.qty*l.price)}</b><button class="btn sm ghost" data-act="slDel" data-i="${i}">حذف</button></div>`).join('')||'<p class="hint">هنوز کالایی به فاکتور اضافه نشده است.</p>'}</div>
+  <h3>هزینه‌های جانبی (اختیاری)</h3>
+  <form id="sale-exp" class="fgrid" novalidate>${sfield('xTitle','عنوان هزینه','maxlength="100"')}${sfield('xAmount','مبلغ ('+unit()+')','inputmode="numeric"')}<div class="span2">${sfield('xDesc','توضیح (اختیاری)','maxlength="300"')}</div><div class="span2"><p class="err" id="sx-err" role="alert"></p><button class="btn sm" type="submit">افزودن هزینه</button></div></form>
+  <div>${DR.expenses.map((x,i)=>`<div class="line"><div><b>${esc(x.title)}</b><div class="hint">${esc(x.desc)}</div></div><b>${money(x.amount)}</b><button class="btn sm ghost" data-act="sxDel" data-i="${i}">حذف</button></div>`).join('')}</div>
+  <div id="s-totals">${totalsBlock(totals(draftInv))}</div>
+  <p class="err" id="si-err" role="alert"></p><button class="btn primary" data-act="saleSubmit" ${salesRead()?'':'disabled'}>ثبت فاکتور فروش</button>
+ </div></section>
+ <section class="card"><div class="ch"><h2>تاریخچهٔ فروش</h2><span class="hint">ذخیره‌شده فقط در همین مرورگر</span></div>
+  <div class="row"><label class="fld"><span>از تاریخ</span><input class="inp" type="date" data-sf="from" value="${SF.from}"></label><label class="fld"><span>تا تاریخ</span><input class="inp" type="date" data-sf="to" value="${SF.to}"></label><button class="btn sm ghost" data-act="sfClear">همهٔ تاریخ‌ها</button></div>
+  ${hist.map(v=>{const t=totals(v);return `<div class="line"><div><b>${pdFull(v.date)}</b><div class="hint">${fa(t.qty)} عدد · سود خالص ${money(t.net)}</div></div><b>${money(t.rev)}</b><span class="row"><button class="btn sm ghost" data-act="saleView" data-id="${esc(v.id)}">جزئیات</button><button class="btn sm ghost" data-act="saleDel" data-id="${esc(v.id)}">${ic('trash',16)} حذف</button></span></div>`;}).join('')||`<div class="empty"><b>${invoices().length?'در این بازه فاکتوری نیست':'هنوز فروشی ثبت نشده است'}</b></div>`}
+ </section></div>`;
+}
+function viewSale(id){
+ const v=invoices().find(x=>x.id===id);if(!v)return;
+ openModal(`<div class="dlg-b"><div class="dlg-h"><h3>فاکتور ${pdFull(v.date)}</h3><button class="btn sm ghost" data-act="close">بستن</button></div>${v.lines.map(l=>`<div class="line"><div><b>${esc(l.name)}</b><div class="hint">${fa(l.qty)} عدد · فروش ${money(l.price)} · خرید ${money(l.cost)}</div></div><b>${money(l.qty*l.price)}</b></div>`).join('')}${v.expenses.map(x=>`<div class="line"><div>هزینه: ${esc(x.title)}<div class="hint">${esc(x.desc)}</div></div><span>${money(x.amount)}</span></div>`).join('')}<div style="padding-top:12px">${totalsBlock(totals(v))}</div></div>`);
+}
+ROUTES.sales=()=>{invRefresh();salesRecover();setTimeout(renderSales,0);return '<div class="stack"><div class="ph"><div><h1>فروش روزانه</h1><p>فروش فروشگاه خودتان را ثبت کنید؛ موجودی تأمین‌کننده تغییر نمی‌کند.</p></div></div><div id="sales-root"></div></div>';};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const a=t.dataset.act,d=t.dataset;
+ if(a==='slDel'){DR.lines.splice(+d.i,1);renderSales();}
+ else if(a==='sxDel'){DR.expenses.splice(+d.i,1);renderSales();}
+ else if(a==='saleSubmit')submitSale();
+ else if(a==='saleView')viewSale(d.id);
+ else if(a==='saleDel')askDelete(d.id);
+ else if(a==='sfClear'){SF.from=SF.to='';renderSales();}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='sale-line')addLine();else if(e.target.id==='sale-exp')addExpense();});
+document.addEventListener('input',e=>{const k=e.target.dataset.sale;if(!k)return;DR[k]=e.target.value;
+ if(k==='date')serr('#s-dateP',DR.date?pdFull(DR.date):'');
+ else if(k==='pid'){const p=product(DR.pid);DR.price=p?num(p.sell*cf()):'';$('[data-sale=price]').value=DR.price;$('#s-info').innerHTML=productInfo();serr('#sl-err','');}
+});
+document.addEventListener('change',e=>{const k=e.target.dataset.sf;if(k){SF[k]=e.target.value;renderSales();}});
+window.addEventListener('storage',e=>{if(e.key===KEY||e.key===SKEY){invRefresh();renderSales();}});
 
 /* ---------- theme ---------- */
 function applyTheme(){const r=document.documentElement;if(S.set.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.set.theme);}
@@ -1224,7 +1396,7 @@ document.addEventListener('click',e=>{
   case 'advBrand':{const s=S.adv.sel[S.adv.line],i=s.indexOf(d.v);if(i>=0){if(s.length>1)s.splice(i,1);else{toast('حداقل یک برند باید انتخاب باشد.');break;}}else s.push(d.v);save();renderScreen();break;}
   case 'cur':S.set.cur=d.v;save();renderAll();break;
   case 'theme':S.set.theme=d.v;save();applyTheme();renderScreen();break;
-  case 'reset':confirmDlg({title:'بازنشانی داده‌ها',text:'همهٔ تغییرات شما پاک و داده‌های نمونهٔ اولیه برگردانده می‌شود.',ok:'بازنشانی',danger:true,run:()=>{try{localStorage.removeItem(KEY);}catch(e){}S=makeState();applyTheme();renderAll();toast('داده‌های نمایشی بازنشانی شد.');}});break;
+  case 'reset':confirmDlg({title:'بازنشانی داده‌ها',text:'همهٔ تغییرات شما پاک و داده‌های نمونهٔ اولیه برگردانده می‌شود. فاکتورهای فروش پاک نمی‌شوند.',ok:'بازنشانی',danger:true,run:()=>{try{localStorage.removeItem(KEY);}catch(e){}S=makeState();applyTheme();renderAll();toast('داده‌های نمایشی بازنشانی شد.');}});break;
   case 'sbReload':sbLoad();break;
   case 'sbRole':sbRole();break;
   case 'sbOut':sbSignOut();break;
@@ -1256,7 +1428,7 @@ window.addEventListener('hashchange',()=>{closeBell();closeModal();if(SB.user){r
 window.addEventListener('pageshow',e=>{if(e.persisted&&SB.client)SB.client.auth.getSession().then(({data})=>{sbSession(data&&data.session);renderAll();});});
 
 /* ---------- init ---------- */
-applyTheme();
+applyTheme();salesRecover();
 // Only decides whether to show a spinner first. Access is decided by the Supabase session and RLS.
 (()=>{let had=false;try{had=!!localStorage.getItem('sb-'+new URL(SB_URL).hostname.split('.')[0]+'-auth-token');}catch(e){}if(!had)renderPublic();})();
 sbEnsure();
