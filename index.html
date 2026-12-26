@@ -336,12 +336,12 @@ a.btn{text-decoration:none}
   <aside class="side" id="side">
     <div id="side-logo"></div>
     <nav class="nav" id="nav" aria-label="منوی اصلی"></nav>
-    <div class="side-foot"><b>نسخهٔ نمایشی</b>قیمت‌ها و موجودی اولیه نمونه‌اند. فروش‌ها فقط در همین مرورگر ذخیره می‌شوند.</div>
+    <div class="side-foot">قیمت‌ها و موجودی اولیه نمونه‌اند. فروش‌ها فقط در همین مرورگر ذخیره می‌شوند.</div>
   </aside>
   <div class="content">
     <header class="top" id="top"></header>
     <main class="main" id="screen" tabindex="-1"></main>
-    <footer class="foot">StoreMate · استورمیت — نسخهٔ نمایشی. داده‌ها آزمایشی هستند. ورود، کاتالوگ عمده‌فروشی و درخواست‌های خرید در پایگاه داده ثبت می‌شوند؛ بقیهٔ بخش‌ها فقط در همین مرورگر می‌مانند. پرداخت واقعی انجام نمی‌شود و دستیار، هوش مصنوعی واقعی نیست.</footer>
+    <footer class="foot">StoreMate ·  داده‌ها آزمایشی هستند. ورود، کاتالوگ عمده‌فروشی و درخواست‌های خرید در پایگاه داده ثبت می‌شوند؛ بقیهٔ بخش‌ها فقط در همین مرورگر می‌مانند..</footer>
   </div>
 </div>
 <nav class="bnav" id="bnav" aria-label="ناوبری" hidden></nav>
@@ -517,7 +517,7 @@ function renderTop(){
  const cnt=getAlerts(true).length;
  $('#top').innerHTML=`<span class="top-logo">${logoH(38)}</span>
  <div class="top-greet"><b>سلام، خوش آمدید</b><span>${esc(S.set.store)} · ${pf(T0,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span></div>
- <span class="sp"></span><span class="demo">نسخهٔ نمایشی</span>
+ <span class="sp"></span><span class="demo">نسخهٔ اولیه</span>
  <div id="bellwrap"><button class="ib bell" data-act="bell" aria-label="اعلان‌ها" aria-expanded="false">${ic('bell',22)}${cnt?`<span class="dot">${fa(cnt)}</span>`:''}</button></div>
  <button class="acct" data-act="goAccount" aria-label="${SB.user?'حساب کاربری':'ورود'}">${ic('user',18)}<span>${SB.user?(SB.role==='admin'?'مدیر':'حساب من'):'ورود'}</span></button>`;
 }
@@ -674,7 +674,7 @@ ROUTES.prefs=function(){
   <div class="setrow"><div>واحد پول<small>قیمت‌ها در همهٔ صفحه‌ها تبدیل می‌شوند</small></div><div class="seg"><button data-act="cur" data-v="toman" aria-pressed="${s.cur==='toman'}">تومان</button><button data-act="cur" data-v="rial" aria-pressed="${s.cur==='rial'}">ریال</button></div></div>
   <div class="setrow"><div>پوسته<small>روشن، تیره یا مطابق دستگاه</small></div><div class="seg"><button data-act="theme" data-v="auto" aria-pressed="${s.theme==='auto'}">خودکار</button><button data-act="theme" data-v="light" aria-pressed="${s.theme==='light'}">روشن</button><button data-act="theme" data-v="dark" aria-pressed="${s.theme==='dark'}">تیره</button></div></div>
   <div class="setrow"><div>زبان<small>نسخهٔ انگلیسی هنوز آماده نیست</small></div><div class="seg"><button aria-pressed="true">فارسی</button><button disabled aria-pressed="false">English · به‌زودی</button></div></div></section>
- <section class="card"><div class="ch"><h2>دربارهٔ استورمیت</h2><span class="pill gray">نسخهٔ نمایشی ۰٫۱</span></div>
+ <section class="card"><div class="ch"><h2>دربارهٔ استورمیت</h2><span class="pill gray">نسخهٔ اولیه ۰٫۱</span></div>
   <p>استورمیت دستیار هوشمند مدیریت فروشگاه برای خواربارفروشان تازه‌کار است: مقایسهٔ برندها، محاسبهٔ سود و یادآوری مهلت مرجوعی.</p><p class="hint" style="margin:6px 0 14px">تجربه‌ای که هنوز در مدیریت فروشگاه به دست نیاورده‌اید. · Experience Your Store Doesn't Have Yet.</p>
   <div class="logos"><div class="lg light">${logoH(48)}</div><div class="lg dark">${logoH(48)}</div><div class="lg app"><div>${logoMark(72)}${logoMark(44)}${logoMark(28)}</div>آیکن برنامه</div></div>
   <div class="note">${ic('alert',18)}<span>دستیار فقط با قوانین ساده و داده‌های نمونه پاسخ می‌دهد و به هوش مصنوعی واقعی وصل نیست. اسکن بارکد هم شبیه‌سازی است.</span></div>
@@ -772,7 +772,7 @@ function reply(raw){
   const L=LINES.find(l=>l.id===id),sel=S.adv.sel[id]||Object.keys(L.o),rows=sel.map(b=>{const o=offer(id,b);return {b,p:o.sell-o.buy,m:mg(o.buy,o.sell)};}),mx=Math.max(...rows.map(r=>r.p)),w=rows.filter(r=>r.p===mx);
   return `بر اساس قیمت‌های آزمایشی ثبت‌شده، ${L.short} ${w.map(r=>BR[r.b][0]).join(' و ')} بیشترین سود ناخالص هر واحد را دارد (${money(mx)}؛ حاشیهٔ ${pct(w[0].m)}).\nاین پاسخ فقط از اعداد وارد‌شده محاسبه شده و آمار واقعی بازار نیست.`;}
  if(has('کمک','چهکار','قابلیت'))return 'می‌توانم دربارهٔ مهلت‌های مرجوعی، سود برندها، موجودی کم، تاریخ انقضا و تعداد محصولات پاسخ بدهم.';
- return 'این پرسش در نسخهٔ نمایشی پشتیبانی نمی‌شود. بپرسید: کدوم محصول نیاز به پیگیری داره؟ یا کدوم برند سود بیشتری داره؟';
+ return 'این پرسش در نسخهٔ اولیه پشتیبانی نمی‌شود. بپرسید: کدوم محصول نیاز به پیگیری داره؟ یا کدوم برند سود بیشتری داره؟';
 }
 const CHIPS=['کدوم محصول نیاز به پیگیری داره؟','کدوم برند سود بیشتری داره؟','کدوم کالاها کم‌موجودن؟','چه کالاهایی به انقضا نزدیکن؟'];
 function addMsg(t,who){const l=$('#asst-log');const m=document.createElement('div');m.className='msg '+who;m.textContent=t;l.appendChild(m);l.scrollTop=l.scrollHeight;}
@@ -1143,9 +1143,9 @@ document.addEventListener('input',e=>{if(e.target.dataset.co){ui.co[e.target.dat
 const L_NAV=[['top','خانه'],['features','امکانات'],['how','نحوه کار'],['about','درباره StoreMate']];
 const lbtns=()=>L_NAV.map(([k,l])=>`<button data-act="lgo" data-v="${k}">${l}</button>`).join('');
 const L_FEAT=[['store','تأمین و سفارش عمده','کاتالوگ تأمین‌کننده، سبد خرید و ثبت درخواست عمده؛ بدون پرداخت آنلاین.'],
- ['box','مدیریت موجودی','ثبت قیمت، تعداد و تاریخ انقضا. نسخهٔ نمایشی: داده‌ها در همین مرورگر می‌مانند.'],
+ ['box','مدیریت موجودی','ثبت قیمت، تعداد و تاریخ انقضا. نسخهٔ اولیه: داده‌ها در همین مرورگر می‌مانند.'],
  ['scale','مشاور برند','مقایسهٔ سود و شرایط مرجوعی با اعداد نمونه‌ای که خودتان ویرایش می‌کنید.'],
- ['undo','مدیریت مرجوعی','یادآوری مهلت مرجوعی در نسخهٔ نمایشی، ذخیره‌شده در همین مرورگر.'],
+ ['undo','مدیریت مرجوعی','یادآوری مهلت مرجوعی در نسخهٔ اولیه، ذخیره‌شده در همین مرورگر.'],
  ['chart','گزارش‌ها و تحلیل‌ها','گزارش فروش ثبت‌شده در همین مرورگر، سود و کالاهای کم‌موجودی.'],
  ['shield','مدیریت سفارش‌ها','مدیر درخواست‌ها را جستجو و وضعیت آن‌ها را به‌روز می‌کند.']];
 const L_PROD=[['شیر کم‌چرب یک لیتری','دشت نمونه','لبنیات'],['آب‌معدنی ۱٫۵ لیتری','چشمه نمونه','نوشیدنی'],['بیسکویت ساده','خوشه نمونه','تنقلات'],['رب گوجه‌فرنگی ۸۰۰ گرمی','باغچه نمونه','کنسرو و کمپوت']];
@@ -1158,10 +1158,10 @@ const landing=()=>`${lhead()}<main>
 <section class="lsec" id="l-features"><h2>امکانات</h2><p class="sub">بعضی بخش‌ها هنوز نمونهٔ نمایشی هستند.</p><div class="lgrid">${L_FEAT.map(([i,t,d])=>`<article class="card feat"><span class="kchip">${ic(i)}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}</div></section>
 <section class="lsec" id="l-how"><h2>نحوه کار</h2><p class="sub">سه گام ساده</p><ol class="steps">${['ورود به حساب کاربری','مشاهده امکانات و مدیریت محصولات فروشگاه','ثبت درخواست خرید و پیگیری سفارش'].map((t,i)=>`<li class="card"><b>${fa(i+1)}</b>${t}</li>`).join('')}</ol></section>
 <section class="lsec"><h2>نمونهٔ کالاها</h2><p class="sub">کالاها و برندها فرضی‌اند؛ قیمت و موجودی پس از ورود نمایش داده می‌شود.</p><div class="lgrid four">${L_PROD.map(([n,b,c])=>`<article class="card feat"><div class="pimg ${catStyle(c)}" style="width:100%">${catArt(c)}</div><h3>${n}</h3><p>${b}، ${c}</p><span class="pill gray">قیمت پس از ورود</span></article>`).join('')}</div></section>
-<section class="lsec"><h2>پیش‌نمایش داشبورد</h2><p class="sub"><span class="demo">تصویر نمایشی، نه دادهٔ واقعی</span></p><div class="lgrid four">${[['box','مدیریت کالاها',[40,70,55,85,65]],['cart','سفارش‌های خرید',[30,45,40,60,75]],['alert','وضعیت موجودی',[90,60,75,35,50]],['chart','گزارش‌های مدیریتی',[45,55,65,70,85]]].map(([i,t,v])=>`<article class="card feat"><span class="kchip">${ic(i)}</span><h3>${t}</h3><div style="width:100%">${bars(v)}</div></article>`).join('')}</div></section>
+<section class="lsec"><h2>پیش‌نمایش داشبورد</h2><p class="sub"></p><div class="lgrid four">${[['box','مدیریت کالاها',[40,70,55,85,65]],['cart','سفارش‌های خرید',[30,45,40,60,75]],['alert','وضعیت موجودی',[90,60,75,35,50]],['chart','گزارش‌های مدیریتی',[45,55,65,70,85]]].map(([i,t,v])=>`<article class="card feat"><span class="kchip">${ic(i)}</span><h3>${t}</h3><div style="width:100%">${bars(v)}</div></article>`).join('')}</div></section>
 <section class="lcta"><h2>مدیریت فروشگاهت را یکپارچه‌تر کن</h2><p>برای استفاده از امکانات StoreMate وارد حساب کاربری خود شو.</p><a class="btn primary" href="#login">ورود / ثبت‌نام</a></section></div></main>
-<footer class="lfoot" id="l-about"><div class="wrap"><div class="row">${logoH(34)}<div>${lbtns()}</div></div><p style="margin-top:12px">استورمیت ابزاری برای کمک به خواربارفروشان تازه‌کار در تأمین کالا و مدیریت فروشگاه است.</p><p>این یک پروژهٔ دانشگاهی و نسخهٔ نمایشی است: کالاها و داده‌ها آزمایشی‌اند، پرداختی انجام نمی‌شود و تحویل از سوی تأمین‌کننده تضمین نمی‌شود.</p></div></footer>`;
-const authPage=signup=>`${lhead()}<main class="wrap"><div class="authbox">${signup?'<p class="note gold">در نسخهٔ نمایشی ثبت‌نام عمومی غیرفعال است. با حساب آزمایشی‌ای که مدیر ساخته وارد شوید.</p>':''}<section class="card"><div id="sb-auth"></div></section><p style="text-align:center;margin-top:12px"><a class="link" href="#home">بازگشت به صفحهٔ اصلی</a></p></div></main>`;
+<footer class="lfoot" id="l-about"><div class="wrap"><div class="row">${logoH(34)}<div>${lbtns()}</div></div><p style="margin-top:12px">استورمیت ابزاری برای کمک به خواربارفروشان تازه‌کار در تأمین کالا و مدیریت فروشگاه است.</p></div></footer>`;
+const authPage=signup=>`${lhead()}<main class="wrap"><div class="authbox">${signup?'<p class="note gold">در این نسخهٔ ثبت‌نام عمومی غیرفعال است. با حساب آزمایشی‌ای که مدیر ساخته وارد شوید.</p>':''}<section class="card"><div id="sb-auth"></div></section><p style="text-align:center;margin-top:12px"><a class="link" href="#home">بازگشت به صفحهٔ اصلی</a></p></div></main>`;
 function renderPublic(){
  const el=$('#public');if(SB.user)return;
  const h=location.hash.slice(1).split('/')[0];
