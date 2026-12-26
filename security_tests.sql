@@ -31,8 +31,9 @@ begin
     -- visitor (not logged in)
     perform set_config('request.jwt.claims', '{"role":"anon"}', true);
     set local role anon;
-    select count(*) into c from public.products;
-    names := names || 'Visitor can read the catalogue'::text; oks := oks || (c > 0);
+    begin execute 'select 1 from public.products'; procedure_ok := false;
+    exception when others then procedure_ok := true; end;
+    names := names || 'Visitor cannot read the catalogue'::text; oks := oks || procedure_ok;
 
     foreach q in array array[
       'select * from public.orders',
