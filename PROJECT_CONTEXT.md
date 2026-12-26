@@ -1,65 +1,39 @@
-# StoreMate — Project Context
+# StoreMate - project context
 
-## Product
-Persian RTL B2B grocery procurement and store management platform for inexperienced grocery store owners.
+Persian RTL B2B grocery procurement MVP for independent grocery store owners (university IT project).
+Demo flow: catalogue -> cart -> checkout -> confirmed request -> admin.
 
-## University Assessment
-Demonstrate the complete working workflow in a 3–5 minute video:
+## Stack
+Single-file `index.html` (vanilla HTML/CSS/JS), Supabase (Auth, PostgreSQL), Netlify, GitHub. No build step.
+Only the Supabase publishable key is in the frontend. Access is enforced by RLS.
 
-Catalogue → Cart → Checkout → Confirmed Order → Admin
+## Public and private
+Signed-out visitors see a static landing page and login only; no database queries are made.
+Sign-up is disabled (accounts are created in Supabase). The app renders only with a Supabase session.
+The landing page is static. Sample data in the HTML source is not secret; database data is protected by RLS.
 
-Additional deliverables:
-- Deployed website
-- Version control history
-- Deployed testing evidence
+## Database (schema.sql, seed.sql, then migration_001_private_catalogue.sql)
+The migration removes anonymous read access to products.
+- Tables: products, orders, order_items, private.admins
+- RPCs: is_admin(), place_order(...), update_order_status(order_id, status)
+- Status values: confirmed, shipped, delivered, cancelled
+  (UI labels: ثبت‌شده، در حال پیگیری، بسته‌شده، لغوشده)
+- confirmed -> shipped -> delivered; confirmed -> cancelled (returns stock)
 
-## Technology Stack
-- Vanilla HTML, CSS and JavaScript
-- Single-file frontend: index.html
-- Supabase PostgreSQL
-- Supabase Authentication
-- GitHub
-- Netlify
+## Stored in the database
+Login, supplier catalogue and stock, purchase requests and their items, request status.
 
-## Deployment
-https://storemate-mvp.netlify.app/
+## Browser only (prototype)
+Cart, store inventory, expiry and return reminders, brand advisor, settings, store profile.
+Dashboard and report figures are sample data. Barcode scanning and the assistant are simulated.
 
-## Database
-- products
-- orders
-- order_items
-- Server-managed administrator roles
-- Row Level Security
-- is_admin() RPC
-- Order placement RPC: verify exact contract against schema.sql
+## Would need external services (not built)
+Phone OTP (SMS provider), payments, real supplier integration and delivery, notifications, real AI.
 
-## Current Implementation
-- Original store management prototype
-- Supabase client integration
-- Buyer and administrator login
-- Read-only live wholesale catalogue
-- Loading and error states
+## Limits
+No sign-up screen (test accounts are created in Supabase). No buyer order-history page.
+Admin list shows the latest 1000 requests. Product cards show category icons, not packaging.
 
-Actual deployed test results must be verified separately.
-
-## Remaining Work
-1. Professional UI/UX redesign
-2. Product catalogue presentation
-3. Shopping cart
-4. Checkout
-5. Database-backed order confirmation
-6. Secure admin order management
-7. End-to-end deployed testing
-8. Final demo video
-
-## Development Rules
-- Preserve existing working features.
-- Maintain Persian RTL.
-- No unnecessary frameworks.
-- No new features outside the assessment scope.
-- No real payment gateway.
-- Never expose secret keys or passwords.
-- Never disable RLS to solve integration problems.
-- Always return complete updated files.
-- Document actual test results honestly.
-- Provide meaningful Git commit messages.
+## Testing status
+40 browser checks and 24 security tests passed against local PostgreSQL with a stand-in for the Supabase client.
+Not yet verified against the live Supabase project or Netlify.
